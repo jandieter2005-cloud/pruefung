@@ -205,7 +205,7 @@ html.full .fsbtn{background:var(--soft);color:var(--ink);border-color:var(--line
 @media print{@page{size:A4;margin:0}html,body{background:#fff!important}
  .notes,.top,.foot,.sheet,.toast,#bd>p{display:none!important}
  .wrap,.phone,.body,.rv{display:block!important;height:auto!important;min-height:0!important;overflow:visible!important;border:0!important;padding:0!important;margin:0!important;max-width:none!important;border-radius:0!important;background:#fff!important;position:static!important}
- .rvin{transform:none!important}.pg{box-shadow:none!important;margin:0!important;min-height:296mm;break-after:page;page-break-after:always}
+ .rvin{transform:none!important}.pg{box-shadow:none!important;margin:0!important;min-height:0!important;height:auto!important;break-after:page;page-break-after:always;break-inside:avoid}.pg:last-child{break-after:auto;page-break-after:auto}.pg .pf{margin-top:24px}
  *{-webkit-print-color-adjust:exact;print-color-adjust:exact}}
 /* App-Fassung: ganze Bildschirmfläche, Ränder für Notch und Home-Leiste */
 body{background:var(--bg)}
@@ -425,7 +425,7 @@ const V={
   ${S.orders.length?'':`<div class="empty" style="margin-bottom:14px">Noch keine Aufträge. Lege unten einen neuen Auftrag an.<br><button class="link" data-a="loadsample">Beispieldaten zum Ausprobieren laden</button></div>`}
   <div class="g2" style="margin-bottom:14px"><button class="card tile" data-a="go" data-v="mt"><b>Mängeltabelle</b><span class="m">${dl.filter(x=>x.l==='rot').length} rot · ${dl.filter(x=>x.l==='nio').length} orange</span></button><button class="card tile" data-a="go" data-v="bsl"><b>Textbausteine</b><span class="m">${S.bs.length} Bausteine</span></button></div>
   ${S.orders.map(o=>{const x=ostat(o);return`<button class="card" data-a="ord" data-v="${esc(o.id)}"><div class="row"><b>${esc(o.title)}</b>${o.dauer?'<span class="pill c-mut">Dauerauftrag</span>':''}</div><div class="m">${esc(o.cl.n)} · ${o.sites.length} Plätze · ${PRUEF[o.round.kind]}</div>${bar(x)}<div class="m" style="margin-top:6px">${x.n} von ${x.t} Prüfpunkten${x.carry?` · ${x.carry} Altmängel offen`:''}</div></button>`}).join('')}`,
-  foot:`<button class="btn p" data-a="neword">Neuer Auftrag</button>`}},
+  foot:`<label class="btn" style="cursor:pointer;display:flex;align-items:center;justify-content:center">Auftrag importieren<input type="file" accept=".json,application/json" data-imp="1" style="display:none"></label><button class="btn p" data-a="neword">Neuer Auftrag</button>`}},
  order(){const o=ord();return{t:o.title,sub:o.cl.n,back:'home',body:`
   <div class="card" style="cursor:default"><div class="row"><b>${esc(o.cl.n)}</b><button class="btn sm" data-a="editord">✎ Auftrag bearbeiten</button></div><div class="m">${o.nr?'Auftrag '+esc(o.nr)+' · ':''}${o.dauer?'Dauerauftrag':'Einzelauftrag'}${o.cl.p?' · '+esc(o.cl.p):''}</div></div>
   <div class="lbl">Prüfart dieser Runde</div><div class="chips">${PRUEF.map((p,i)=>`<button class="chip" data-a="pk" data-v="${i}" aria-pressed="${o.round.kind===i}">${p}</button>`).join('')}</div>
@@ -487,7 +487,8 @@ const V={
   <p class="m">Einlesen ersetzt alle Daten auf diesem Handy durch den Stand der Sicherung.</p>
   <div class="lbl">Daten</div>
   <button class="link" data-a="loadsample">Beispieldaten laden (ersetzt alle Daten)</button>
-  <button class="btn danger" data-a="wipe" style="width:100%;margin-top:8px">${S.arm==='wipe'?'Wirklich alle Daten löschen? Nochmal tippen':'Alle Daten auf diesem Handy löschen'}</button>`,
+  <button class="btn danger" data-a="wipe" style="width:100%;margin-top:8px">${S.arm==='wipe'?'Wirklich alle Daten löschen? Nochmal tippen':'Alle Daten auf diesem Handy löschen'}</button>
+  <p class="m" style="text-align:center;margin-top:18px">HSS Prüf-App${APPV?' · Version '+esc(APPV):APP?'':' · Prototyp'}</p>`,
   foot:`<button class="btn p" data-a="saveme">Speichern</button>`}},
  newsite(){const d=S.draft;const tp=TPL[d.k].find(x=>x[0]===d.tpl)||TPL[d.k][0];return{t:'Platz hinzufügen',sub:ord().title,back:'order',body:`
   <div class="lbl">Art</div><div class="chips">${Object.entries(KIND).map(([k,l])=>`<button class="chip" data-a="dk" data-v="${k}" aria-pressed="${d.k===k}">${l}</button>`).join('')}</div>
@@ -653,6 +654,7 @@ function paginate(){const root=document.getElementById('rvin');if(!root)return;c
   if(!npc.children.length)nw.remove()}
  const ps=[...root.querySelectorAll('section.pg')];ps.forEach((x,i)=>{const n=x.querySelector('.pno');if(n)n.textContent=`Seite ${i+1} von ${ps.length}`})}
 /* PDF direkt in der App erzeugen (iPhone-App kann nicht drucken): jede A4-Seite als Bild, dann Teilen-Menü */
+let APPV='';try{if(window.caches)caches.keys().then(ks=>{const v=ks.filter(k=>/^hss-pruefapp-/.test(k)).map(k=>k.slice(13)).sort((a,b)=>b.localeCompare(a,undefined,{numeric:true}))[0];if(v){APPV=v;if(S.v==='me')render()}}).catch(()=>{})}catch(e){}
 function loadJs(src){return new Promise((ok,no)=>{if(document.querySelector('script[data-lib="'+src+'"]'))return ok();const e=document.createElement('script');e.src=src;e.dataset.lib=src;e.onload=ok;e.onerror=()=>no(new Error('Baustein fehlt: '+src));document.head.appendChild(e)})}
 let PDFF=null,pdfBusy=false;
 function pdfName(o){return((o.nr?o.nr+' ':'')+(o.rt||o.title||'Pruefbericht')).replace(/[\\/:*?"<>|]+/g,'-').replace(/\s+/g,' ').trim()+'.pdf'}
