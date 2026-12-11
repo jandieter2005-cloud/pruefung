@@ -1,0 +1,17 @@
+HSS Prüf-App, Version 1.12 (Web-App zum Installieren auf iPhone und Android)
+
+Inhalt dieses Ordners:
+  index.html            die App
+  sw.js                 Offline-Speicher (lädt die App einmal und hält sie offline bereit)
+  manifest.webmanifest  Name und Symbol für den Startbildschirm
+  icon.svg, icon-192.png, icon-512.png, apple-touch-icon.png   App-Symbol
+  hss-logo.png          Firmenlogo für den Bericht
+  fonts.css, fonts/     Schriften (Archivo, Atkinson Hyperlegible, SIL Open Font License)
+
+Den GANZEN Ordner hochladen, zum Beispiel per Netlify Drop oder auf den Webspace der Firma.
+Die Adresse muss mit https:// beginnen, sonst funktionieren Offline-Betrieb und Installation nicht.
+
+Daten: Alle Aufträge, Prüfungen und Fotos bleiben auf dem jeweiligen Handy. Nichts wird an einen Server geschickt.
+Bitte regelmäßig unter ⚙ > Datensicherung eine Sicherung erstellen.
+
+Hinweis: Die Normverweise und Werte in den Textbausteinen sind vor dem Einsatz fachlich zu prüfen.
