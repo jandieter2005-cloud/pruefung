@@ -1,4 +1,4 @@
-HSS Prüf-App, Version 1.16 (Web-App zum Installieren auf iPhone und Android)
+HSS Prüf-App, Version 1.17 (Web-App zum Installieren auf iPhone und Android)
 
 Inhalt dieses Ordners:
   index.html            die App

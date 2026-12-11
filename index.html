@@ -158,6 +158,7 @@ details[open]{padding-bottom:6px}
 .box{border:1.5px solid #154d7c;padding:12px 14px}
 .box .h{display:block;color:#154d7c;font:700 12px Archivo,sans-serif;margin-bottom:6px}
 .pg table{width:100%;border-collapse:collapse}
+.pg th .dot{margin:0 0 0 3px;width:10px;height:10px}
 .pg th{font:700 11px Archivo,sans-serif;text-align:left;color:#154d7c;border-bottom:1.5px solid #154d7c;padding:5px 6px}
 .pg td{border-bottom:1px solid #9fbad3;padding:6px;vertical-align:top}
 .pg td.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
@@ -396,7 +397,7 @@ const app=document.getElementById('app');
 let tMsg='',tUntil=0,tT;function showToast(){app.querySelector('.toast')?.remove();if(Date.now()>=tUntil)return;const el=document.createElement('div');el.className='toast';el.setAttribute('role','status');el.textContent=tMsg;app.appendChild(el)}
 function toast(t){tMsg=t;tUntil=Date.now()+3200;clearTimeout(tT);showToast();tT=setTimeout(showToast,3300)}
 const meLogo=()=>S.me.logo||'hss-logo.png';
-function ADR(x){if(!x||typeof x!=='object')return x;if(x.plz===undefined&&x.ort===undefined){const m=String(x.a||'').trim().match(/^(.*?)[,\s]+(\d{5})\s+([^,]+)$/);if(m&&m[1].trim()){x.a=m[1].trim();x.plz=m[2];x.ort=m[3].trim()}else{x.plz='';x.ort=''}}return x}
+function ADR(x){if(!x||typeof x!=='object')return x;if(!(x.plz||'').trim()&&!(x.ort||'').trim()){const m=String(x.a||'').trim().match(/^(.*?)[,\s]+(\d{5})\s+([^,]+)$/);const m2=String(x.a||'').trim().match(/^(\d{5})\s+([^,]+),\s*(.+)$/);if(m&&m[1].trim()){x.a=m[1].trim();x.plz=m[2];x.ort=m[3].trim()}else if(m2){x.a=m2[3].trim();x.plz=m2[1];x.ort=m2[2].trim()}else{x.plz='';x.ort=''}}return x}
 function plzOrt(x){return[x?.plz,x?.ort].map(v=>(v||'').trim()).filter(Boolean).join(' ')}
 function adr(x){return[(x?.a||'').trim(),plzOrt(x)].filter(Boolean).join(', ')}
 function afld(p,d){return`<div class="g2"><label class="f"><span>Postleitzahl</span><input type="text" inputmode="numeric" maxlength="5" data-d="${p}plz" value="${esc(d.plz||'')}" placeholder="z. B. 63526"></label>${fld('Stadt',p+'ort',d.ort||'')}</div>${fld('Adresse',p+'a',d.a||'','text','Straße und Hausnummer')}`}
@@ -513,9 +514,9 @@ const V={
   ${r.wxsrc?`<p class="m" style="margin:0 0 6px">${esc(r.wxsrc)}</p>`:''}<button class="btn sm" data-a="wx" style="width:100%">Wetter aus dem Internet abrufen</button><p class="m" style="margin:4px 0 0">Nutzt Adresse, Datum und Prüfzeit. Daten des Deutschen Wetterdienstes über Bright Sky, kostenlos.</p>
   <div class="lbl">Unterschrift Prüfer/in</div><canvas class="sig" id="sig" aria-label="Unterschrift mit dem Finger"></canvas><button class="link" data-a="clrsig">Unterschrift löschen</button>
   ${ok?'':'<p class="m">Für den Bericht fehlen noch: '+[!r.sel.length&&'Platzauswahl',!(r.date&&r.from&&r.to)&&'Prüfzeit',!r.who&&'Prüfer/in',!r.sig&&'Unterschrift'].filter(Boolean).join(', ')+'.</p>'}`,
-  foot:`<button class="btn p" data-a="go" data-v="report" ${ok?'':'disabled'}>Bericht erzeugen</button>`}},
- report(){const o=ord();return{t:'Prüfbericht',sub:(o.nr?o.nr+' · ':'')+o.title,back:'rsetup',right:'zoom',body:`<div class="rv${S.zoom?' z':''}" id="rv"><div class="rvin" id="rvin">${reportHtml(o)}</div></div><p class="m">${S.zoom?'Originalgröße. Seitlich wischen.':'Verkleinerte A4-Vorschau. ⤢ oben rechts zeigt Originalgröße.'} ${APP?'„PDF“ erstellt die PDF-Datei und öffnet das Teilen-Menü (Mail, Dateien, AirDrop).':'Die echte App erzeugt daraus ein PDF.'}</p>`,
-  foot:`<button class="btn" data-a="pdf">PDF</button><button class="btn" data-a="share">Teilen</button><button class="btn p" data-a="close" ${o.round.done?'disabled':''}>${o.round.done?'Abgeschlossen':'Prüfrunde abschließen'}</button>`}},
+  foot:`<button class="btn p" data-a="go" data-v="report" ${ok?'':'disabled'}>Bericht ansehen</button>`}},
+ report(){const o=ord();return{t:'Bericht ansehen',sub:(o.nr?o.nr+' · ':'')+o.title,back:'rsetup',right:'zoom',body:`<div class="rv${S.zoom?' z':''}" id="rv"><div class="rvin" id="rvin">${reportHtml(o)}</div></div><p class="m">${S.zoom?'Originalgröße. Seitlich wischen.':'Verkleinerte A4-Vorschau. ⤢ oben rechts zeigt Originalgröße.'} „Bericht senden“ erstellt das PDF und öffnet das Teilen-Menü: Mail, WhatsApp, In Dateien sichern oder Drucken.</p>`,
+  foot:`<button class="btn p" data-a="pdf">${PDFF&&PDFF.o===o.id?'PDF jetzt senden':'Bericht senden'}</button><button class="btn" data-a="close" ${o.round.done?'disabled':''}>${o.round.done?'Abgeschlossen':'Prüfrunde abschließen'}</button>`}},
  mt(){const rows=allDefects();return{t:'Mängeltabelle',sub:'Offene Mängel aller Anlagen',back:'home',body:`
   <div class="chips"><button class="chip" data-a="mfo" data-v="" aria-pressed="${!S.mf.o}">Alle Aufträge</button>${S.orders.map(o=>`<button class="chip" data-a="mfo" data-v="${esc(o.id)}" aria-pressed="${S.mf.o===o.id}">${esc(o.nr||o.title)}</button>`).join('')}</div>
   <div class="chips" style="margin-top:8px"><button class="chip" data-a="mfl" data-v="" aria-pressed="${!S.mf.l}">Alle Stufen</button><button class="chip" data-a="mfl" data-v="rot" aria-pressed="${S.mf.l==='rot'}">${lvdot('rot')}Zu beheben</button><button class="chip" data-a="mfl" data-v="nio" aria-pressed="${S.mf.l==='nio'}">${lvdot('nio')}Nicht in Ordnung</button></div>
@@ -598,7 +599,7 @@ function reportHtml(o){const r=o.round,me=S.me,cl=o.cl,hide=true;const sites=o.s
  const hins=[];sites.forEach(s=>units(s).forEach(u=>itemsOf(s,u).forEach(q=>{const x=s.res[u+'|'+q.id];if(x?.s==='hin')hins.push({s,q,r:x})})));
  const reds=[];sites.forEach(s=>defsOf(s).filter(z=>z.r.s==='rot').forEach(z=>reds.push({s,...z})));
  const over=pg(2,`<h2>Übersicht</h2><p style="margin:0 0 12px">${tot.n} Prüfpunkte bewertet: ${tot.ok} in Ordnung, ${tot.nio} nicht in Ordnung, ${tot.rot} zu beheben.${tot.hin?` Zusätzlich ${tot.hin===1?'ein Hinweis':tot.hin+' Hinweise'} an den Betreiber ohne Bewertung.`:''}</p>
-  <table><tr><th>Anlage</th><th style="text-align:right">Grün</th><th style="text-align:right">Orange</th><th style="text-align:right">Rot</th><th>Gesamt</th></tr>${sites.map(s=>{const x=sstat(s);const w=worst(x);return`<tr><td>${esc(s.n)}</td><td class="n">${x.ok}</td><td class="n">${x.nio}</td><td class="n">${x.rot}</td><td style="white-space:nowrap">${x.n-x.na>0?dot(w)+LV[w][0]:'nicht geprüft'}</td></tr>`}).join('')}</table>
+  <table><tr><th>Anlage</th><th style="text-align:right;white-space:nowrap">Grün${dot('ok')}</th><th style="text-align:right;white-space:nowrap">Orange${dot('nio')}</th><th style="text-align:right;white-space:nowrap">Rot${dot('rot')}</th><th>Gesamt</th></tr>${sites.map(s=>{const x=sstat(s);const w=worst(x);return`<tr><td>${esc(s.n)}</td><td class="n" style="padding-right:22px">${x.ok}</td><td class="n" style="padding-right:22px">${x.nio}</td><td class="n" style="padding-right:22px">${x.rot}</td><td style="white-space:nowrap">${x.n-x.na>0?dot(w)+LV[w][0]:'nicht geprüft'}</td></tr>`}).join('')}</table>
 `);
  const sitePages=sites.map((s,si)=>pg(si+3,`<h2>${esc(s.n)}</h2><div style="color:#5a6977">${esc(adr(s))}${s.hm?.n?' · Hausmeister: '+esc(s.hm.n)+(s.hm.t?', '+esc(s.hm.t):''):''}</div>${units(s).map(u=>{const d=dev(s,u);const rows=rowsOf(s,u);if(!rows.length||rows.every(z=>z.l==='na'&&!z.r.s&&hide))return'';
   return`<div class="ub">${esc(d?d.nr+' '+d.n+dq(d):'Allgemeine Prüfpunkte')}<span>${d?esc(dlab(d))+(dnorm(d)?' · '+esc(dnorm(d)):''):'Umfeld, Wege, Sauberkeit'}</span></div><table><tr><th style="width:24px"></th><th style="width:22%">Prüfpunkt</th><th>Bemerkung</th><th style="width:30%">Maßnahme</th></tr>${rows.map(({q,r,l})=>`<tr><td>${dot(l)}</td><td>${esc(q.t)}${sinceTxt(r)?`<br><span style="color:#cf2f27;font-size:11px;font-weight:700">${sinceTxt(r)}</span>`:''}</td><td>${l==='na'?'<span style="color:#8a96a3">entfällt</span> ':''}${l==='hin'?'<b style="color:#154d7c">Hinweis, ohne Bewertung:</b> ':''}${esc(r.note)}</td><td>${esc(r.meas)}</td></tr>${phs(r).length?`<tr class="phr"><td></td><td colspan="3">${phs(r).map((u,i)=>`<img src="${u}" alt="Foto ${i+1}">`).join('')}</td></tr>`:''}`).join('')}</table>`}).join('')}`));
@@ -653,29 +654,104 @@ function paginate(){const root=document.getElementById('rvin');if(!root)return;c
   const lc=pc.lastElementChild;if(lc&&lc.classList.contains('ub')&&pc.children.length>1)npc.prepend(lc);
   if(!npc.children.length)nw.remove()}
  const ps=[...root.querySelectorAll('section.pg')];ps.forEach((x,i)=>{const n=x.querySelector('.pno');if(n)n.textContent=`Seite ${i+1} von ${ps.length}`})}
-/* PDF direkt in der App erzeugen (iPhone-App kann nicht drucken): jede A4-Seite als Bild, dann Teilen-Menü */
+/* Bericht als echtes PDF (Text, Tabellen, Fotos) direkt in der App erzeugen, ohne Druckmenü */
 let APPV='';try{if(window.caches)caches.keys().then(ks=>{const v=ks.filter(k=>/^hss-pruefapp-/.test(k)).map(k=>k.slice(13)).sort((a,b)=>b.localeCompare(a,undefined,{numeric:true}))[0];if(v){APPV=v;if(S.v==='me')render()}}).catch(()=>{})}catch(e){}
 function loadJs(src){return new Promise((ok,no)=>{if(document.querySelector('script[data-lib="'+src+'"]'))return ok();const e=document.createElement('script');e.src=src;e.dataset.lib=src;e.onload=ok;e.onerror=()=>no(new Error('Baustein fehlt: '+src));document.head.appendChild(e)})}
 let PDFF=null,pdfBusy=false;
 function pdfName(o){return((o.nr?o.nr+' ':'')+(o.rt||o.title||'Pruefbericht')).replace(/[\\/:*?"<>|]+/g,'-').replace(/\s+/g,' ').trim()+'.pdf'}
-async function makePdf(o){await loadJs('lib/html2canvas-pro.min.js');await loadJs('lib/jspdf.umd.min.js');try{await document.fonts?.ready}catch(e){}
- const src=document.getElementById('rvin');if(!src)throw new Error('Bericht nicht gefunden');
- const box=document.createElement('div');box.className='rvin';box.style.cssText='position:fixed;left:-20000px;top:0;width:794px;transform:none;background:#fff';box.innerHTML=src.innerHTML;document.body.appendChild(box);
- try{await Promise.all([...box.querySelectorAll('img')].map(i=>i.complete?0:new Promise(r=>{i.onload=i.onerror=r})));
-  const pdf=new window.jspdf.jsPDF({unit:'mm',format:'a4',compress:true});const ps=[...box.querySelectorAll('.pg')];
-  for(let i=0;i<ps.length;i++){const pg=ps[i];pg.style.boxShadow='none';pg.style.margin='0';toast(`PDF wird erstellt … Seite ${i+1} von ${ps.length}`);
-   const c=await window.html2canvas(pg,{scale:2,backgroundColor:'#fff',useCORS:true,logging:false});
-   if(i)pdf.addPage('a4');let w=210,h=c.height*210/c.width;if(h>297){w=w*297/h;h=297}
-   pdf.addImage(c.toDataURL('image/jpeg',0.82),'JPEG',(210-w)/2,0,w,h,undefined,'FAST');c.width=c.height=0}
-  pdf.setProperties({title:(o.rt||o.title||'Prüfbericht'),author:S.me.n||'',subject:'Prüfbericht'});
-  return new File([pdf.output('blob')],pdfName(o),{type:'application/pdf'})}finally{box.remove()}}
-async function sharePdf(f){if(navigator.canShare?.({files:[f]})){try{await navigator.share({files:[f],title:f.name});return true}catch(e){if(e.name==='AbortError')return true;if(e.name!=='NotAllowedError')throw e;return false}}
+const b64=buf=>{let s='';const a=new Uint8Array(buf);for(let i=0;i<a.length;i+=8192)s+=String.fromCharCode.apply(null,a.subarray(i,i+8192));return btoa(s)};
+const FONTB={};
+async function pdfFonts(doc){for(const[n,st]of[['AtkinsonHyperlegible-Regular','normal'],['AtkinsonHyperlegible-Bold','bold']]){if(!FONTB[n]){const r=await fetch('fonts/'+n+'.ttf');if(!r.ok)throw new Error('Schrift fehlt');FONTB[n]=b64(await r.arrayBuffer())}doc.addFileToVFS(n+'.ttf',FONTB[n]);doc.addFont(n+'.ttf','AH',st)}doc.setFont('AH','normal')}
+/* Bild laden: liefert JPEG/PNG-Daten und Größe, andere Formate werden umgewandelt */
+const IMGC=new Map();
+function pdfImg(src){if(!src)return Promise.resolve(null);if(IMGC.has(src))return IMGC.get(src);
+ const p=new Promise(ok=>{const im=new Image();im.onload=()=>{let data=src,fmt=/^data:image\/png/i.test(src)?'PNG':/^data:image\/jpe?g/i.test(src)?'JPEG':'';
+   if(!fmt){try{const c=document.createElement('canvas');c.width=im.naturalWidth;c.height=im.naturalHeight;const g=c.getContext('2d');g.drawImage(im,0,0);data=c.toDataURL('image/png');fmt='PNG'}catch(e){return ok(null)}}
+   ok({data,fmt,w:im.naturalWidth||1,h:im.naturalHeight||1})};im.onerror=()=>ok(null);im.src=src});IMGC.set(src,p);return p}
+async function buildPdf(o){await loadJs('lib/jspdf.umd.min.js');await loadJs('lib/jspdf.plugin.autotable.min.js');
+ const {jsPDF}=window.jspdf;const doc=new jsPDF({unit:'mm',format:'a4',compress:true});await pdfFonts(doc);
+ const r=o.round,me=S.me,cl=o.cl,sites=o.sites.filter(s=>r.sel.includes(s.id));
+ const BL='#154d7c',INK='#1b2733',MUT='#5a6977',LINE='#9fbad3',W=210,M=18,CW=W-2*M,TOP=32,BOT=272;
+ const AT=(opt)=>{doc.autoTable({theme:'plain',margin:{left:M,right:M,top:TOP,bottom:297-BOT},styles:{font:'AH',fontSize:9,textColor:INK,cellPadding:{top:1.6,bottom:1.6,left:1.6,right:1.6},overflow:'linebreak',valign:'top'},headStyles:{font:'AH',fontStyle:'bold',textColor:BL,fontSize:8},...opt,
+  didDrawCell:d=>{const{doc:x,cell,section}=d;x.setDrawColor(section==='head'?BL:LINE);x.setLineWidth(section==='head'?0.4:0.2);if(!d.row.raw?._noline)x.line(cell.x,cell.y+cell.height,cell.x+cell.width,cell.y+cell.height);opt.didDrawCell&&opt.didDrawCell(d)}});return doc.lastAutoTable.finalY};
+ const hx=c=>[parseInt(c.slice(1,3),16),parseInt(c.slice(3,5),16),parseInt(c.slice(5,7),16)];
+ const col=(c,f='setTextColor')=>doc[f](...hx(c));
+ const dotAt=(l,x,y)=>{col(HEX[l],'setFillColor');doc.circle(x,y,1.5,'F');if(l==='hin'){doc.setFontSize(6);doc.setFont('AH','bold');doc.setTextColor(255,255,255);doc.text('i',x,y+0.8,{align:'center'});doc.setFont('AH','normal')}};
+ const txt=(t,x,y,{size=10,bold=false,color=INK,w=0,lh=1.35,align}={})=>{doc.setFont('AH',bold?'bold':'normal');doc.setFontSize(size);col(color);const ls=Array.isArray(t)?t:w?doc.splitTextToSize(String(t??''),w):[String(t??'')];doc.text(ls,x,y,{lineHeightFactor:lh,align});return y+ls.length*size*0.3528*lh};
+ const fit=(im,bw,bh)=>{const k=Math.min(bw/im.w,bh/im.h);return[im.w*k,im.h*k]};
+ let y=0;const need=h=>{if(y+h>BOT){doc.addPage();y=TOP}};
+ const h3=t=>{need(14);y+=5;y=txt(t,M,y+4,{size:12,bold:true,color:BL})+1};
+ const logo=await pdfImg(meLogo()),clogo=await pdfImg(cl.logo);
+ /* Seite 1: Titelblatt */
+ if(logo){const[w,h]=fit(logo,70,16);doc.addImage(logo.data,logo.fmt,M,18+(16-h)/2,w,h)}
+ if(clogo){const[w,h]=fit(clogo,45,18);doc.addImage(clogo.data,clogo.fmt,W-M-45+(45-w)/2,17+(18-h)/2,w,h)}
+ y=46;const tl=(doc.setFont('AH','bold'),doc.setFontSize(24),doc.splitTextToSize(o.rt||o.title,CW));const sub=[`${PRUEF[r.kind]} · ${de(r.date)} · Auftrag ${o.nr||'ohne Nummer'}`];if(o.rt&&o.rt!==o.title)sub.push(o.title);
+ const bh=10+tl.length*9.5+sub.length*5.5+6;col(BL,'setFillColor');doc.rect(0,y,W,bh,'F');
+ txt('PRÜFBERICHT',M,y+8,{size:8.5,color:'#bcd3e8'});let yy=txt(tl,M,y+17,{size:24,bold:true,color:'#ffffff',lh:1.1})+1;sub.forEach(t=>{yy=txt(t,M,yy+1,{size:10.5,color:'#d8e6f3'})});y+=bh+8;
+ const party=(h,x,X)=>{const L=[];const add=(t,b)=>t&&String(t).trim()&&L.push([String(t),b]);add(x.n,1);const ad=[x.a,plzOrt(x)].filter(v=>v&&v.trim());ad.length?ad.forEach(a=>add(a)):L.push(['Adresse fehlt',0,1]);if(x.p)add('Ansprechpartner/in: '+x.p);if(x.t)add('Tel. '+x.t);add(x.m);add(x.w);
+  doc.setFontSize(9.5);let ls=[];L.forEach(([t,b,m])=>{doc.setFont('AH',b?'bold':'normal');doc.splitTextToSize(t,(CW-6)/2-8).forEach(z=>ls.push([z,b,m]))});return{h,ls,X}};
+ const pa=[party('Auftraggeber',cl,M),party('Auftragnehmer',me,M+(CW+6)/2)];const ph=10+Math.max(...pa.map(p=>p.ls.length))*4.6+4;
+ pa.forEach(p=>{col(BL,'setDrawColor');doc.setLineWidth(0.5);doc.rect(p.X,y,(CW-6)/2,ph);txt(p.h,p.X+4,y+6,{size:8.5,bold:true,color:BL});let q=y+11.5;p.ls.forEach(([t,b,m])=>{txt(t,p.X+4,q,{size:9.5,bold:!!b,color:m?'#8a96a3':INK});q+=4.6})});y+=ph+4;
+ y=AT({startY:y,body:[['Prüfer/in',r.who||''],['Prüfzeit',`${de(r.date)}, ${r.from||''} bis ${r.to||''} Uhr`],['Geprüfte Anlagen',sites.map(s=>s.n).join('\n')]],columnStyles:{0:{cellWidth:CW*0.34,textColor:MUT}},styles:{font:'AH',fontSize:9.5,textColor:INK,cellPadding:2}});
+ h3('Prüfgrundlage');{doc.setFontSize(9.5);const ls=doc.splitTextToSize(gtext(o),CW-6);const hh=ls.length*9.5*0.3528*1.4;need(hh+4);col(BL,'setFillColor');doc.rect(M,y-1,0.9,hh+2,'F');txt(ls,M+5,y+2.6,{size:9.5,color:'#33414f',lh:1.4});y+=hh+2}
+ const tot={n:0,ok:0,nio:0,rot:0,na:0,hin:0};
+ const rowsOf=(s,u)=>itemsOf(s,u).map(q=>{const x=s.res[u+'|'+q.id]||{};return{q,r:x,l:x.s||'na'}}).filter(z=>z.l!=='na');
+ sites.forEach(s=>units(s).forEach(u=>rowsOf(s,u).forEach(z=>{tot[z.l]++;if(z.l!=='hin')tot.n++})));
+ h3('Bewertung');{let x=M;const lg=[['ok','In Ordnung'],['nio','Nicht in Ordnung, mittelfristig beheben'],['rot','Zu beheben, akute Gefahr']];if(tot.hin)lg.push(['hin','Hinweis an den Betreiber, ohne Bewertung']);doc.setFontSize(9);
+  lg.forEach(([l,t])=>{const w=doc.getTextWidth(t)+9;if(x+w>W-M){x=M;y+=5.5}dotAt(l,x+1.6,y+1.4);txt(t,x+4.5,y+2.6,{size:9});x+=w});y+=6}
+ /* Seite 2: Übersicht */
+ doc.addPage();y=TOP;y=txt('Übersicht',M,y+6,{size:17,bold:true,color:BL})+1;
+ y=txt(`${tot.n} Prüfpunkte bewertet: ${tot.ok} in Ordnung, ${tot.nio} nicht in Ordnung, ${tot.rot} zu beheben.${tot.hin?` Zusätzlich ${tot.hin===1?'ein Hinweis':tot.hin+' Hinweise'} an den Betreiber ohne Bewertung.`:''}`,M,y+2,{size:9.5,w:CW})+2;
+ const worst=x=>x.rot?'rot':x.nio?'nio':'ok';
+ y=AT({startY:y,head:[['Anlage','Grün','Orange','Rot','Gesamt']],body:sites.map(s=>{const x=sstat(s);const w=worst(x);const g=x.n-x.na>0;return[s.n,x.ok,x.nio,x.rot,{content:g?LV[w][0]:'nicht geprüft',_l:g?w:''}]}),
+  columnStyles:{1:{halign:'right',cellWidth:20},2:{halign:'right',cellWidth:22},3:{halign:'right',cellWidth:18},4:{cellWidth:42,cellPadding:{left:6,top:1.6,bottom:1.6,right:1.6}}},
+  didParseCell:d=>{if(d.column.index>=1&&d.column.index<=3){d.cell.styles.halign='right';d.cell.styles.cellPadding={top:1.6,bottom:1.6,left:1.6,right:5.5}}},
+  didDrawCell:d=>{if(d.section==='body'&&d.column.index===4&&d.cell.raw?._l)dotAt(d.cell.raw._l,d.cell.x+3,d.cell.y+3.2);if(d.section==='head'&&d.column.index>=1&&d.column.index<=3)dotAt(['ok','nio','rot'][d.column.index-1],d.cell.x+d.cell.width-2.8,d.cell.y+d.cell.height/2)}});
+ /* je Anlage eine neue Seite */
+ for(const s of sites){doc.addPage();y=TOP;y=txt(s.n,M,y+6,{size:17,bold:true,color:BL,w:CW,lh:1.1})+0.5;
+  y=txt([adr(s),s.hm?.n?'Hausmeister: '+s.hm.n+(s.hm.t?', '+s.hm.t:''):''].filter(Boolean).join(' · '),M,y+1,{size:9,color:MUT,w:CW})+1;
+  for(const u of units(s)){const d=dev(s,u);const rows=rowsOf(s,u);if(!rows.length)continue;
+   const t1=d?d.nr+' '+d.n+dq(d):'Allgemeine Prüfpunkte',t2=d?dlab(d)+(dnorm(d)?' · '+dnorm(d):''):'Umfeld, Wege, Sauberkeit';
+   need(22);y+=4;col(BL,'setFillColor');doc.setFont('AH','bold');doc.setFontSize(10);const l1=doc.splitTextToSize(t1,CW*0.55);doc.setFont('AH','normal');doc.setFontSize(8.5);const l2=doc.splitTextToSize(t2,CW*0.42);const bh2=Math.max(l1.length*4.4,l2.length*3.8)+4;
+   doc.rect(M,y,CW,bh2,'F');txt(l1,M+3,y+5.2,{size:10,bold:true,color:'#ffffff',lh:1.25});txt(l2,W-M-3,y+5,{size:8.5,color:'#d8e6f3',align:'right',lh:1.25});y+=bh2+0.5;
+   const body=[],ims={};for(const{q,r:x,l}of rows){const st=sinceTxt(x);const p=phs(x);const ph=p.length?Math.ceil(p.length/4)*32+1:0;for(const src of p)ims[src]=await pdfImg(src);
+    const pad={top:1.6,left:1.6,right:1.6,bottom:1.6+ph};
+    body.push([{content:'',_l:l,styles:{cellPadding:pad}},{content:q.t+(st?'\n'+st:''),_ph:p,_phh:ph,styles:{cellPadding:pad}},{content:(l==='hin'?'Hinweis, ohne Bewertung: ':'')+(x.note||''),styles:{cellPadding:pad}},{content:x.meas||'',styles:{cellPadding:pad}}])}
+   y=AT({startY:y,head:[['','Prüfpunkt','Bemerkung','Maßnahme']],body,rowPageBreak:'avoid',
+    columnStyles:{0:{cellWidth:7},1:{cellWidth:CW*0.24},3:{cellWidth:CW*0.3}},
+    didDrawCell:d=>{if(d.section!=='body')return;const c=d.cell;if(d.column.index===0&&c.raw?._l)dotAt(c.raw._l,c.x+3.3,c.y+3.4);
+     if(d.column.index===1&&c.raw?._ph?.length){let i=0;const y0=c.y+c.height-c.raw._phh-0.5;for(const src of c.raw._ph){const im=ims[src];const bx=c.x+1.6+(i%4)*41,by=y0+Math.floor(i/4)*32;if(im){const[w,h]=fit(im,39,29.5);doc.addImage(im.data,im.fmt,bx,by,w,h,undefined,'FAST')}i++}}}});
+  }}
+ /* Schluss: akute Mängel, Hinweise, Angaben, Unterschrift */
+ doc.addPage();y=TOP;const reds=[],hins=[];sites.forEach(s=>{defsOf(s).filter(z=>z.r.s==='rot').forEach(z=>reds.push({s,...z}));units(s).forEach(u=>itemsOf(s,u).forEach(q=>{const x=s.res[u+'|'+q.id];if(x?.s==='hin')hins.push({s,q,r:x})}))});
+ y=txt(`Akute Mängel, sofort zu beheben (${reds.length})`,M,y+5,{size:12,bold:true,color:BL})+1;
+ if(reds.length)y=AT({startY:y,head:[['Anlage','Gerät / Bereich','Prüfpunkt','Mangel','Maßnahme','Besteht seit']],body:reds.map(z=>[z.s.n,z.d?z.d.nr+' '+z.d.n+dq(z.d):'Allgemein',z.q.t,z.r.note||'',z.r.meas||'',z.r.carry==='weiter'&&z.r.since?de(z.r.since):'neu']),styles:{font:'AH',fontSize:8,textColor:INK,cellPadding:1.4},columnStyles:{0:{cellWidth:22},1:{cellWidth:26},2:{cellWidth:22},4:{cellWidth:34},5:{cellWidth:17}}});
+ else y=txt('Keine akuten Mängel festgestellt.',M,y+3,{size:9.5});
+ if(hins.length){h3(`Hinweise an den Betreiber (${hins.length})`);y=AT({startY:y,head:[['Anlage','Hinweis','Empfehlung']],body:hins.map(z=>[z.s.n,z.r.note||'',z.r.meas||''])})}
+ const cl2=(reds.length?'Die Geräte mit akuten Mängeln sind bis zur Beseitigung zu sperren. ':'')+(tot.nio?(tot.nio===1?'1 Mangel ist':tot.nio+' Mängel sind')+' mittelfristig zu beheben.':'');
+ if(cl2){need(10);y=txt(cl2,M,y+7,{size:9.5,w:CW})}
+ const info=[];if(hmOf(o))info.push(['Anwesender Hausmeister zur Prüfzeit',hmOf(o)]);if(r.temp||r.hum)info.push(['Wetterbedingungen zum Prüftermin',[r.temp&&'Temperatur '+unit(r.temp,'°C'),r.hum&&'Luftfeuchtigkeit '+unit(r.hum,'%')].filter(Boolean).join(', ')+(r.wxsrc?'\n'+r.wxsrc:'')]);info.push(['Prüfart',PRUEF[r.kind]]);
+ y=AT({startY:y+4,body:info,columnStyles:{0:{cellWidth:CW*0.34,textColor:MUT}},styles:{font:'AH',fontSize:9.5,textColor:INK,cellPadding:2}});
+ need(42);y+=10;const sw=(CW-14)/2;const sg=await pdfImg(r.sig);if(sg){const[w,h]=fit(sg,sw,22);doc.addImage(sg.data,sg.fmt,M,y+22-h,w,h)}
+ col(INK,'setDrawColor');doc.setLineWidth(0.3);doc.line(M,y+23,M+sw,y+23);doc.line(M+sw+14,y+23,W-M,y+23);
+ txt(`${r.who||''}, Prüfer/in · ${de(r.date)}`,M,y+27,{size:8.5,color:MUT});txt('Kenntnisnahme Auftraggeber',M+sw+14,y+27,{size:8.5,color:MUT});
+ /* Kopf- und Fußzeilen auf allen Seiten */
+ const N=doc.getNumberOfPages();const firm=[me.n,adr(me),me.t,me.m,me.w].filter(Boolean).join(' · ');
+ for(let i=1;i<=N;i++){doc.setPage(i);
+  if(i>1){if(logo){const[w,h]=fit(logo,42,10);doc.addImage(logo.data,logo.fmt,M,12+(10-h)/2,w,h)}txt(['Prüfbericht '+PRUEF[r.kind],'Auftrag '+(o.nr||'ohne Nummer')+' · '+de(r.date)],W-M,15,{size:8,color:MUT,align:'right',lh:1.3});col(BL,'setDrawColor');doc.setLineWidth(0.5);doc.line(M,24.5,W-M,24.5)}
+  col(BL,'setDrawColor');doc.setLineWidth(0.3);doc.line(M,281,W-M,281);txt(firm,M,285,{size:7,color:MUT,w:CW-28,lh:1.3});txt(`Seite ${i} von ${N}`,W-M,285,{size:7.5,color:MUT,align:'right'})}
+ doc.setProperties({title:o.rt||o.title||'Prüfbericht',author:me.n||'',subject:'Prüfbericht '+PRUEF[r.kind],creator:'HSS Prüf-App'});
+ return new File([doc.output('blob')],pdfName(o),{type:'application/pdf'})}
+/* Senden: Teilen-Menü des Handys (Mail, WhatsApp, Dateien, Drucken); am PC Download */
+async function sharePdf(f){if(!APP&&window.claude?.use){const dl=await window.claude.use('downloads');if(dl){try{await dl.save({filename:f.name,data:f});return true}catch(e){if(e?.code==='declined')return true;toast('PDF konnte nicht gespeichert werden ('+(e?.code||e?.message||e)+')');return true}}}
+ if(navigator.canShare?.({files:[f]})){try{await navigator.share({files:[f],title:f.name});return true}catch(e){if(e.name==='AbortError')return true;if(e.name!=='NotAllowedError')throw e;return false}}
  const u=URL.createObjectURL(f),a=document.createElement('a');a.href=u;a.download=f.name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),60000);toast('PDF gespeichert: '+f.name);return true}
 async function pdfOut(o){if(pdfBusy)return;
- if(PDFF&&PDFF.o===o.id&&Date.now()-PDFF.t<120000){const f=PDFF.f;PDFF=null;try{await sharePdf(f)}catch(e){toast('Teilen fehlgeschlagen: '+e.message)}return}
+ if(PDFF&&PDFF.o===o.id){const f=PDFF.f;PDFF=null;render(true);try{await sharePdf(f)}catch(e){toast('Senden fehlgeschlagen: '+e.message)}return}
  pdfBusy=true;toast('PDF wird erstellt …');let f;
- try{f=await makePdf(o)}catch(e){pdfBusy=false;toast('PDF konnte nicht erstellt werden ('+e.message+'). Das Druckmenü öffnet sich.');setTimeout(()=>window.print(),400);return}
- pdfBusy=false;try{if(!await sharePdf(f)){PDFF={o:o.id,f,t:Date.now()};toast('PDF ist fertig. Tippe nochmal auf „PDF“, um es zu teilen.')}}catch(e){PDFF={o:o.id,f,t:Date.now()};toast('PDF ist fertig. Tippe nochmal auf „PDF“, um es zu teilen.')}}
+ try{f=await buildPdf(o)}catch(e){pdfBusy=false;console.error(e);toast('PDF konnte nicht erstellt werden: '+e.message);return}
+ pdfBusy=false;let ok=false;try{ok=await sharePdf(f)}catch(e){}
+ if(!ok){PDFF={o:o.id,f};toast('PDF ist fertig. Tippe auf „PDF jetzt senden“.');render(true)}}
 function fit(){const rv=document.getElementById('rv'),ri=document.getElementById('rvin');if(!rv||!ri)return;const k=S.zoom?1:Math.min(1,rv.clientWidth/794);ri.style.transform=k<1?`scale(${k})`:'';rv.style.height=Math.ceil(ri.scrollHeight*k)+'px'}
 app.addEventListener('load',e=>{if(e.target.tagName==='IMG')fit()},true);
 /* Fotos beim Speichern verkleinern: lange Seite höchstens 1600 px, Ziel höchstens 300 KB je Foto */
@@ -741,7 +817,7 @@ app.addEventListener('click',async e=>{const b=e.target.closest('[data-a]');if(!
  case'share':{const t=reportText(o);try{await navigator.share({title:'Prüfbericht '+o.title,text:t});return}catch(err){}copyText(t,'Teilen ist in der Vorschau gesperrt. Der Berichtstext wurde kopiert.','Teilen und Kopieren sind hier gesperrt. In der App öffnet sich das Teilen-Menü.');return}
  case'close':{const r=o.round;const sel=o.sites.filter(s=>r.sel.includes(s.id));let m=0;sel.forEach(s=>{const kr={};Object.entries(s.res).forEach(([k,x])=>{if(x.s==='nio'||x.s==='rot'){kr[k]={s:x.s,note:x.note||'',meas:x.meas||'',since:x.since||r.date};m++}});s.prev={date:r.date,kind:PRUEF[r.kind],res:kr};s.res={}});o.hist.unshift({date:r.date,kind:PRUEF[r.kind],n:sel.length,m});o.round={...r,next:'',temp:'',hum:'',wxsrc:'',hmv:null,from:'',to:'',tman:false,auto:false,sig:'',sel:[],done:false,date:dstr(new Date())};S.open={};S.v='order';toast(o.dauer?`Prüfrunde abgeschlossen. ${m} Mängel erscheinen in der nächsten Prüfung.`:'Prüfrunde abgeschlossen.');break}
  case'exp':{const f={type:'hss-pruefauftrag',version:1,exported:new Date().toISOString(),from:o.round.who,order:o};const json=JSON.stringify(f);const name=(o.nr||'auftrag')+'.json';if(await saveFile(name,json,'Auftragsdatei gespeichert'))return;copyText(json,'Teilen ist in der Vorschau gesperrt. Der Dateiinhalt wurde kopiert. In der App geht die Datei per Mail, Teams oder Netzlaufwerk raus.','Export in der Vorschau gesperrt. In der App öffnet sich das Teilen-Menü.');return}
- case'pdf':{if(APP){pdfOut(o);return}const t=document.title;document.title=(o.nr?o.nr+' ':'')+(o.rt||o.title);setTimeout(()=>{window.print();document.title=t},50);return}
+ case'pdf':{if(1){pdfOut(o);return}const t=document.title;document.title=(o.nr?o.nr+' ':'')+(o.rt||o.title);setTimeout(()=>{window.print();document.title=t},50);return}
  case'backup':{const d={...S,draft:null,sheet:null,v:'home'};const json=JSON.stringify({type:'hss-sicherung',version:1,exported:new Date().toISOString(),data:d});const name='HSS-Sicherung-'+dstr(new Date())+'.json';if(await saveFile(name,json,'Sicherung gespeichert'))return;copyText(json,'Sicherung in die Zwischenablage kopiert.','Sicherung ist hier nicht möglich.');return}
  case'loadsample':S=sample();S.v='home';S.o=S.orders[0].id;toast('Beispieldaten geladen');break;
  case'wipe':{if(armed!=='wipe'){S.arm='wipe';keep=true;break}S=empty();toast('Alle Daten gelöscht');break}
