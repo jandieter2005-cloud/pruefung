@@ -340,18 +340,18 @@ const clone=x=>JSON.parse(JSON.stringify(x));
 const dstr=d=>{const p=n=>String(n).padStart(2,'0');return d.getFullYear()+'-'+p(d.getMonth()+1)+'-'+p(d.getDate())};
 const de=s=>{if(!s)return'';const[y,m,d]=s.split('-');return d+'.'+m+'.'+y};
 const uid=()=>'x'+Date.now().toString(36)+Math.random().toString(36).slice(2,6);
-const ME0={n:'Hessische Sportstätten - Ausstattungs- und Service GmbH',a:'Marie-Curie-Straße 6a, 63526 Erlensee',p:'',t:'+49 6183 91998-0',m:'info@hss-sport.de',w:'www.hss-sport.de',logo:''};
+const ME0={n:'Hessische Sportstätten - Ausstattungs- und Service GmbH',a:'Marie-Curie-Straße 6a',plz:'63526',ort:'Erlensee',p:'',t:'+49 6183 91998-0',m:'info@hss-sport.de',w:'www.hss-sport.de',logo:''};
 function sample(){
- const s1={id:'s1',n:'Spielplatz Sonnenwiese',k:'sp',a:'Am Weiher 4, 65000 Musterstadt',hm:{n:'Peter Lang',t:'0170 555-0101'},d:[{id:'d1',t:'schaukel',n:'Doppelschaukel',nr:'SW-01'},{id:'d2',t:'turmrutsche',n:'Kletterturm mit Rutsche',nr:'SW-02'},{id:'d3',t:'sand',n:'Sandkasten',nr:'SW-03'},{id:'d4',t:'wippe',n:'Federwippe',nr:'SW-04'}],
+ const s1={id:'s1',n:'Spielplatz Sonnenwiese',k:'sp',a:'Am Weiher 4',plz:'65000',ort:'Musterstadt',hm:{n:'Peter Lang',t:'0170 555-0101'},d:[{id:'d1',t:'schaukel',n:'Doppelschaukel',nr:'SW-01'},{id:'d2',t:'turmrutsche',n:'Kletterturm mit Rutsche',nr:'SW-02'},{id:'d3',t:'sand',n:'Sandkasten',nr:'SW-03'},{id:'d4',t:'wippe',n:'Federwippe',nr:'SW-04'}],
   prev:{date:'2026-09-12',kind:'Quartalsprüfung',res:{'gen|0':{s:'nio',since:'2026-09-12',note:'Zugangstor am Haupteingang schließt nicht selbsttätig. Gemäß DIN 18034 müssen Zugangstore an Verkehrsflächen selbsttätig schließen.',meas:'Torschließer einstellen.'},'d1|7':{s:'nio',since:'2026-06-10',note:'Kettenglied durch Verschleiß geschwächt (linke Kette, oberstes Glied, ca. 30 % Materialabtrag). Gemäß DIN EN 1176-1, 4.2.10 müssen Ketten ausreichend tragfähig sein, Verschleiß ist nach Herstellerangabe zu begrenzen.',meas:'Kette ersetzen.'},'d2|6':{s:'rot',since:'2026-09-12',note:'Brüstung am oberen Podest lose. Gemäß DIN EN 1176-1, 4.2.4 müssen Geländer und Brüstungen fest und tragfähig sein. Gerät gesperrt.',meas:'Brüstung befestigen.'}}},
   res:{'gen|0':{s:'ok',carry:'behoben',note:'Mangel aus Vorprüfung behoben.'},'gen|1':{s:'ok'},'gen|2':{s:'ok'},'gen|3':{s:'ok'},'gen|4':{s:'ok'},'gen|5':{s:'nio',since:dstr(new Date()),note:'Abfallbehälter am Sandkasten beschädigt, Deckel fehlt. Gemäß DIN 18034 muss die Ausstattung verkehrssicher sein.',meas:'Deckel ersetzen.'},'gen|6':{s:'na'},'d1|0':{s:'ok'},'d1|1':{s:'ok'},'d1|2':{s:'ok'},'d1|3':{s:'ok'},'d1|4':{s:'ok'},'d1|5':{s:'ok'}}};
- const s2={id:'s2',n:'Spielplatz Mainufer',k:'sp',a:'Uferweg 2, 65000 Musterstadt',hm:{n:'Peter Lang',t:'0170 555-0101'},d:[{id:'m1',t:'nest',n:'Vogelnestschaukel',nr:'MU-01'},{id:'m2',t:'drehscheibe',n:'Drehscheibe',nr:'MU-02'},{id:'m3',t:'hangrutsche',n:'Hangrutsche',nr:'MU-03'}],prev:null,res:{}};
- const s3={id:'s3',n:'Sporthalle Lindenschule',k:'in',a:'Lindenstraße 12, 64000 Beispielstadt',hm:{n:'Erika Brandt',t:'06151 555-0190'},d:[{id:'h1',t:'handballtor',n:'Handballtore',nr:'LH-01',q:2},{id:'h3',t:'basketin',n:'Basketballkörbe',nr:'LH-02',q:2},{id:'h4',t:'sprossen',n:'Sprossenwand',nr:'LH-03'},{id:'h5',t:'ringe',n:'Ringe',nr:'LH-04'}],prev:null,res:{}};
- const s4={id:'s4',n:'Sportplatz Lindenschule',k:'au',a:'Lindenstraße 12, 64000 Beispielstadt',hm:{n:'Erika Brandt',t:'06151 555-0190'},d:[{id:'p1',t:'rasen',n:'Naturrasenspielfeld',nr:'LP-01'},{id:'p2',t:'jugendtor_mobil',n:'Jugendtore 5 × 2 m, mobil',nr:'LP-02',q:2},{id:'p4',t:'ballfang',n:'Ballfangzaun',nr:'LP-03'},{id:'p5',t:'weitsprung',n:'Weitsprunganlage',nr:'LP-04'}],prev:null,res:{}};
+ const s2={id:'s2',n:'Spielplatz Mainufer',k:'sp',a:'Uferweg 2',plz:'65000',ort:'Musterstadt',hm:{n:'Peter Lang',t:'0170 555-0101'},d:[{id:'m1',t:'nest',n:'Vogelnestschaukel',nr:'MU-01'},{id:'m2',t:'drehscheibe',n:'Drehscheibe',nr:'MU-02'},{id:'m3',t:'hangrutsche',n:'Hangrutsche',nr:'MU-03'}],prev:null,res:{}};
+ const s3={id:'s3',n:'Sporthalle Lindenschule',k:'in',a:'Lindenstraße 12',plz:'64000',ort:'Beispielstadt',hm:{n:'Erika Brandt',t:'06151 555-0190'},d:[{id:'h1',t:'handballtor',n:'Handballtore',nr:'LH-01',q:2},{id:'h3',t:'basketin',n:'Basketballkörbe',nr:'LH-02',q:2},{id:'h4',t:'sprossen',n:'Sprossenwand',nr:'LH-03'},{id:'h5',t:'ringe',n:'Ringe',nr:'LH-04'}],prev:null,res:{}};
+ const s4={id:'s4',n:'Sportplatz Lindenschule',k:'au',a:'Lindenstraße 12',plz:'64000',ort:'Beispielstadt',hm:{n:'Erika Brandt',t:'06151 555-0190'},d:[{id:'p1',t:'rasen',n:'Naturrasenspielfeld',nr:'LP-01'},{id:'p2',t:'jugendtor_mobil',n:'Jugendtore 5 × 2 m, mobil',nr:'LP-02',q:2},{id:'p4',t:'ballfang',n:'Ballfangzaun',nr:'LP-03'},{id:'p5',t:'weitsprung',n:'Weitsprunganlage',nr:'LP-04'}],prev:null,res:{}};
  const rnd=()=>({hideNa:true,kind:0,date:dstr(new Date()),from:'',to:'',who:'Sascha Albiez',sig:'',sel:[],done:false});
  return{v:'site',o:'a1',s:'s1',u:null,sheet:null,open:{},draft:null,mf:{o:'',l:''},bs:clone(BDEF),me:{...ME0},
-  orders:[{id:'a1',nr:'HSS-2026-014',title:'Dauerauftrag Spielplatzkontrolle 2026',rt:'Quartalsprüfung der Spielplätze Musterstadt Q4 2026',dauer:true,cl:{n:'Stadt Musterstadt, Grünflächenamt',a:'Rathausplatz 1, 65000 Musterstadt',p:'Jana Keller',t:'0611 555-0142',m:'gruenflaechen@musterstadt.example',w:'www.musterstadt.example',logo:''},sites:[s1,s2],round:{...rnd(),kind:1},hist:[{date:'2026-09-12',kind:'Quartalsprüfung',n:2,m:3},{date:'2026-06-10',kind:'Quartalsprüfung',n:2,m:1}]},
-   {id:'a2',nr:'HSS-2026-027',title:'Sportanlagen Lindenschule',rt:'Hauptprüfung Sportanlagen Lindenschule 2026',dauer:false,cl:{n:'Schulverband Beispielkreis',a:'Schulstraße 5, 64000 Beispielstadt',p:'Tom Berger',t:'06151 555-0188',m:'schulen@beispielkreis.example',w:'',logo:''},sites:[s3,s4],round:rnd(),hist:[]}]};
+  orders:[{id:'a1',nr:'HSS-2026-014',title:'Dauerauftrag Spielplatzkontrolle 2026',rt:'Quartalsprüfung der Spielplätze Musterstadt Q4 2026',dauer:true,cl:{n:'Stadt Musterstadt, Grünflächenamt',a:'Rathausplatz 1',plz:'65000',ort:'Musterstadt',p:'Jana Keller',t:'0611 555-0142',m:'gruenflaechen@musterstadt.example',w:'www.musterstadt.example',logo:''},sites:[s1,s2],round:{...rnd(),kind:1},hist:[{date:'2026-09-12',kind:'Quartalsprüfung',n:2,m:3},{date:'2026-06-10',kind:'Quartalsprüfung',n:2,m:1}]},
+   {id:'a2',nr:'HSS-2026-027',title:'Sportanlagen Lindenschule',rt:'Hauptprüfung Sportanlagen Lindenschule 2026',dauer:false,cl:{n:'Schulverband Beispielkreis',a:'Schulstraße 5',plz:'64000',ort:'Beispielstadt',p:'Tom Berger',t:'06151 555-0188',m:'schulen@beispielkreis.example',w:'',logo:''},sites:[s3,s4],round:rnd(),hist:[]}]};
 }
 const KEY='spp6';const APP=!!window.HSS_APP;
 function empty(){return{v:'home',o:null,s:null,u:null,sheet:null,open:{},draft:null,mf:{o:'',l:''},bs:clone(BDEF),me:{...ME0},orders:[]}}
@@ -361,7 +361,7 @@ const IDB={db:null,open(){return new Promise((ok,no)=>{const r=indexedDB.open('h
  put(k,v){return new Promise((ok,no)=>{const t=this.db.transaction('kv','readwrite');t.objectStore('kv').put(v,k);t.oncomplete=()=>ok();t.onerror=()=>no(t.error)})}};
 let S;if(APP)S=empty();else{try{S=window.claude?.hot?.data?.orders?window.claude.hot.data:JSON.parse(localStorage.getItem(KEY)||'null')}catch(e){S=null}
 if(!S||!S.orders)S=sample();}
-const BV=9;function mig(S){if(!S.bs)S.bs=clone(BDEF);if(S.bsv!==BV){const own=S.bs.filter(b=>!/^h?b\d+$/.test(b.id));const ed=S.bs.filter(b=>b.ed&&/^h?b\d+$/.test(b.id));S.bs=BDEF.map(b=>{const e=ed.find(x=>x.c===b.c&&x.t===b.t);return e?{...e,id:b.id,x:b.x}:clone(b)}).concat(own);S.bsv=BV}(S.orders||[]).forEach(o=>o.sites.forEach(st=>{if(st.g?.items&&!st.g.items.some(q=>q.c==='hinw')){const h=GEN[st.k].find(q=>q[2]==='hinw');if(h)st.g.items.push({id:uid()+'h',t:h[0],h:h[1],c:h[2]})}}))}
+const BV=9;function mig(S){ADR(S.me);(S.orders||[]).forEach(o=>{ADR(o.cl);(o.sites||[]).forEach(ADR)});if(!S.bs)S.bs=clone(BDEF);if(S.bsv!==BV){const own=S.bs.filter(b=>!/^h?b\d+$/.test(b.id));const ed=S.bs.filter(b=>b.ed&&/^h?b\d+$/.test(b.id));S.bs=BDEF.map(b=>{const e=ed.find(x=>x.c===b.c&&x.t===b.t);return e?{...e,id:b.id,x:b.x}:clone(b)}).concat(own);S.bsv=BV}(S.orders||[]).forEach(o=>o.sites.forEach(st=>{if(st.g?.items&&!st.g.items.some(q=>q.c==='hinw')){const h=GEN[st.k].find(q=>q[2]==='hinw');if(h)st.g.items.push({id:uid()+'h',t:h[0],h:h[1],c:h[2]})}}))}
 mig(S);if(S.me&&S.me.w===undefined)S.me.w=ME0.w;if(!S.mf)S.mf={o:'',l:''};
 window.claude?.hot?.snapshot?.(()=>S);
 let svT,svErr=false;const persist=()=>{clearTimeout(svT);if(!IDB.db||!IDB.ok)return;IDB.put('state',JSON.parse(JSON.stringify(S))).then(()=>{svErr=false}).catch(()=>{if(!svErr)toast('Speichern fehlgeschlagen. Bitte eine Sicherung erstellen.');svErr=true})};
@@ -396,6 +396,10 @@ const app=document.getElementById('app');
 let tMsg='',tUntil=0,tT;function showToast(){app.querySelector('.toast')?.remove();if(Date.now()>=tUntil)return;const el=document.createElement('div');el.className='toast';el.setAttribute('role','status');el.textContent=tMsg;app.appendChild(el)}
 function toast(t){tMsg=t;tUntil=Date.now()+3200;clearTimeout(tT);showToast();tT=setTimeout(showToast,3300)}
 const meLogo=()=>S.me.logo||'hss-logo.png';
+function ADR(x){if(!x||typeof x!=='object')return x;if(x.plz===undefined&&x.ort===undefined){const m=String(x.a||'').trim().match(/^(.*?)[,\s]+(\d{5})\s+([^,]+)$/);if(m&&m[1].trim()){x.a=m[1].trim();x.plz=m[2];x.ort=m[3].trim()}else{x.plz='';x.ort=''}}return x}
+function plzOrt(x){return[x?.plz,x?.ort].map(v=>(v||'').trim()).filter(Boolean).join(' ')}
+function adr(x){return[(x?.a||'').trim(),plzOrt(x)].filter(Boolean).join(', ')}
+function afld(p,d){return`<div class="g2"><label class="f"><span>Postleitzahl</span><input type="text" inputmode="numeric" maxlength="5" data-d="${p}plz" value="${esc(d.plz||'')}" placeholder="z. B. 63526"></label>${fld('Stadt',p+'ort',d.ort||'')}</div>${fld('Adresse',p+'a',d.a||'','text','Straße und Hausnummer')}`}
 const fld=(lab,id,val,type='text',ph='')=>`<label class="f"><span>${lab}</span><input type="${type}" data-d="${id}" value="${esc(val)}" placeholder="${esc(ph)}"></label>`;
 const tfld=(lab,id,val,ph='')=>`<label class="f"><span>${lab}</span><textarea data-d="${id}" placeholder="${esc(ph)}">${esc(val)}</textarea></label>`;
 const lvdot=l=>`<span class="dot" style="background:${HEX[l]}"></span>`;
@@ -409,7 +413,7 @@ function allDefects(){const rows=[];S.orders.forEach(o=>{if(S.mf.o&&S.mf.o!==o.i
  else if(p&&p.s!=='ok'&&!r?.carry)rows.push({o,s,u,d,q,l:p.s,note:p.note,meas:p.meas,since:p.since||s.prev.date,st:'offen aus Vorprüfung'})})))});
  return rows.filter(x=>!S.mf.l||x.l===S.mf.l).sort((a,b)=>(a.l==='rot'?0:1)-(b.l==='rot'?0:1)||String(a.since).localeCompare(String(b.since)))}
 /* ---------- Abgleich ---------- */
-function mergeOrder(inc){if(!inc||!inc.id||!Array.isArray(inc.sites))throw new Error('Keine gültige Auftragsdatei');let o=S.orders.find(x=>x.id===inc.id);if(!o){S.orders.push(inc);return'Neuer Auftrag übernommen: '+inc.title}
+function mergeOrder(inc){if(!inc||!inc.id||!Array.isArray(inc.sites))throw new Error('Keine gültige Auftragsdatei');ADR(inc.cl);inc.sites.forEach(ADR);let o=S.orders.find(x=>x.id===inc.id);if(!o){S.orders.push(inc);return'Neuer Auftrag übernommen: '+inc.title}
  let n=0,ns=0,nd=0,kept=0;inc.sites.forEach(is=>{const s=o.sites.find(x=>x.id===is.id);if(!s){o.sites.push(is);ns++;return}
   is.d.forEach(idv=>{const ld=dev(s,idv.id);if(!ld){s.d.push(idv);nd++}else if(idv.items&&(idv.its||0)>(ld.its||0)){ld.items=idv.items;ld.its=idv.its}});
   if(is.g?.items&&(is.g.its||0)>(s.g?.its||0))s.g=is.g;s.hm=s.hm||is.hm;
@@ -433,7 +437,7 @@ const V={
   <div class="tools"><button class="btn sm" data-a="exp">Auftrag exportieren</button><label class="pbtn">Datei einlesen<input type="file" accept=".json,application/json" data-imp="1"></label></div></div>
   ${o.hist.length?`<div class="lbl">Frühere Prüfrunden</div>${o.hist.map(h=>`<div class="m" style="padding:4px 0">${de(h.date)} · ${esc(h.kind)} · ${h.n} Plätze · ${h.m} Mängel</div>`).join('')}`:''}`,
   foot:`<button class="btn p" data-a="go" data-v="rsetup">Bericht erstellen</button>`}},
- site(){const s=site();return{t:s.n,sub:KIND[s.k]+' · '+s.a,back:'order',right:'sedit',body:`
+ site(){const s=site();return{t:s.n,sub:KIND[s.k]+(adr(s)?' · '+adr(s):''),back:'order',right:'sedit',body:`
   ${s.hm?.n?`<div class="m" style="margin-bottom:6px">Zuständiger Hausmeister: <b>${esc(s.hm.n)}</b>${s.hm.t?' · '+esc(s.hm.t):''}</div>`:''}
   ${s.prev?`<div class="m" style="margin-bottom:10px">Vorprüfung: ${de(s.prev.date)}, ${esc(s.prev.kind)}. Offene Mängel daraus sind markiert.</div>`:''}
   ${units(s).map((u,i)=>{const x=ustat(s,u);const d=dev(s,u);return`${i===1?'<div class="lbl">Geräte</div>':''}<button class="card" data-a="unit" data-v="${esc(u)}"${u==='gen'?' style="border-width:2px"':''}><div class="row"><b>${esc(uname(s,u))}${d&&hasQ(d)&&(d.q||1)>1?` <span class="pill c-mut">${d.q} Stück</span>`:''}</b>${pill(x)}</div><div class="m">${u==='gen'?'Zuerst prüfen: Umfeld, Sauberkeit, Wege':esc(dlab(d))+(dnorm(d)?' · '+esc(dnorm(d)):'')+' · Nr. '+esc(d.nr)}</div>${bar(x)}</button>`}).join('')}
@@ -458,7 +462,7 @@ const V={
   ${g?'':`<div class="lbl">Gerät</div><button class="btn danger" data-a="ddel" style="width:100%">${S.arm==='ddel'?'Wirklich entfernen? Nochmal tippen':'Gerät entfernen'}</button>`}`,
   foot:`<button class="btn p" data-a="go" data-v="unit">Fertig</button>`}},
  sedit(){const d=S.draft;return{t:'Platz bearbeiten',sub:ord().title,back:'site',body:`
-  ${fld('Name','n',d.n)}${fld('Adresse','a',d.a)}
+  ${fld('Name','n',d.n)}${afld('',d)}
   <div class="lbl">Zuständiger Hausmeister</div>
   <div class="g2">${fld('Name','hm.n',d.hm.n)}${fld('Telefon','hm.t',d.hm.t,'tel')}</div>
   <p class="m">Art: ${KIND[d.k]}. Geräte änderst du in der Platzansicht.</p>
@@ -468,13 +472,13 @@ const V={
   ${fld('Auftragsname','title',d.title,'text','z. B. Spielplatzkontrolle 2027')}${fld('Auftragsnummer','nr',d.nr||'','text','z. B. HSS-2027-001')}${fld('Titel des Prüfberichts','rt',d.rt||'','text','z. B. Quartalsprüfung der Spielplätze Musterhausen Q4')}
   <label class="check"><input type="checkbox" data-d="dauer" ${d.dauer?'checked':''}> Dauerauftrag (Mängel gehen in die nächste Prüfung)</label>
   <div class="lbl">Auftraggeber</div>
-  ${fld('Name','cl.n',d.cl.n)}${fld('Adresse','cl.a',d.cl.a)}${fld('Ansprechpartner/in','cl.p',d.cl.p)}
+  ${fld('Name','cl.n',d.cl.n)}${afld('cl.',d.cl)}${fld('Ansprechpartner/in','cl.p',d.cl.p)}
   <div class="g2">${fld('Telefon','cl.t',d.cl.t,'tel')}${fld('E-Mail','cl.m',d.cl.m,'email')}</div>${fld('Website','cl.w',d.cl.w||'','url','z. B. www.musterhausen.de')}
   <div class="lbl">Logo Auftraggeber</div><div class="tools"><div class="logo" style="width:140px">${d.cl.logo?`<img src="${d.cl.logo}" alt="Logo">`:'Kein Logo'}</div><label class="pbtn">Logo wählen<input type="file" accept="image/*" data-logo="cl"></label></div>
   <p class="m">Auftragnehmer ist immer ${esc(S.me.n)}.</p>`,
   foot:`<button class="btn p" data-a="saveord" ${d.title&&d.cl.n?'':'disabled'}>Speichern</button>`}},
  me(){const d=S.draft;return{t:'Auftragnehmer',sub:'Erscheint auf jedem Bericht',back:'home',body:`
-  ${fld('Firma','n',d.n)}${fld('Adresse','a',d.a,'text','Straße, PLZ Ort')}${fld('Ansprechpartner/in','p',d.p)}
+  ${fld('Firma','n',d.n)}${afld('',d)}${fld('Ansprechpartner/in','p',d.p)}
   <div class="g2">${fld('Telefon','t',d.t,'tel')}${fld('E-Mail','m',d.m,'email')}</div>${fld('Website','w',d.w||'','url')}
   <div class="lbl">Firmenlogo</div><div class="tools"><div class="logo" style="width:180px;background:#fff"><img src="${d.logo||'hss-logo.png'}" alt="Logo"></div><label class="pbtn">Logo ersetzen<input type="file" accept="image/*" data-logo="me"></label></div>
   <div class="lbl">Datensicherung</div>
@@ -489,7 +493,7 @@ const V={
   <div class="lbl">Art</div><div class="chips">${Object.entries(KIND).map(([k,l])=>`<button class="chip" data-a="dk" data-v="${k}" aria-pressed="${d.k===k}">${l}</button>`).join('')}</div>
   <div class="lbl">Vorlage</div><div class="chips">${TPL[d.k].map(t=>`<button class="chip" data-a="dt" data-v="${t[0]}" aria-pressed="${tp[0]===t[0]}">${esc(t[1])}</button>`).join('')}</div>
   <p class="m">${tp[2].length?'Enthält: '+esc(tp[2].map(t=>{const[c,n]=t.split('*');return(n?n+' × ':'')+CAT[c][0]}).join(', '))+'. Du kannst danach Geräte entfernen oder ergänzen.':'Geräte wählst du danach aus dem Katalog.'}</p>
-  ${fld('Name','n',d.n,'text','z. B. Spielplatz Rosengarten')}${fld('Adresse','a',d.a)}
+  ${fld('Name','n',d.n,'text','z. B. Spielplatz Rosengarten')}${afld('',d)}
   <div class="lbl">Zuständiger Hausmeister</div><div class="g2">${fld('Name','hm.n',d.hm.n)}${fld('Telefon','hm.t',d.hm.t,'tel')}</div>`,
   foot:`<button class="btn p" data-a="savesite" ${d.n?'':'disabled'}>Platz anlegen</button>`}},
  rsetup(){const o=ord(),r=o.round;autoTime(o);const ok=r.sel.length&&r.date&&r.from&&r.to&&r.who&&r.sig;return{t:'Bericht erstellen',sub:o.title,back:'order',body:`
@@ -509,7 +513,7 @@ const V={
   <div class="lbl">Unterschrift Prüfer/in</div><canvas class="sig" id="sig" aria-label="Unterschrift mit dem Finger"></canvas><button class="link" data-a="clrsig">Unterschrift löschen</button>
   ${ok?'':'<p class="m">Für den Bericht fehlen noch: '+[!r.sel.length&&'Platzauswahl',!(r.date&&r.from&&r.to)&&'Prüfzeit',!r.who&&'Prüfer/in',!r.sig&&'Unterschrift'].filter(Boolean).join(', ')+'.</p>'}`,
   foot:`<button class="btn p" data-a="go" data-v="report" ${ok?'':'disabled'}>Bericht erzeugen</button>`}},
- report(){const o=ord();return{t:'Prüfbericht',sub:(o.nr?o.nr+' · ':'')+o.title,back:'rsetup',right:'zoom',body:`<div class="rv${S.zoom?' z':''}" id="rv"><div class="rvin" id="rvin">${reportHtml(o)}</div></div><p class="m">${S.zoom?'Originalgröße. Seitlich wischen.':'Verkleinerte A4-Vorschau. ⤢ oben rechts zeigt Originalgröße.'} ${APP?'„PDF“ öffnet das Druckmenü. Dort „Als PDF sichern“ bzw. „Teilen“ wählen.':'Die echte App erzeugt daraus ein PDF.'}</p>`,
+ report(){const o=ord();return{t:'Prüfbericht',sub:(o.nr?o.nr+' · ':'')+o.title,back:'rsetup',right:'zoom',body:`<div class="rv${S.zoom?' z':''}" id="rv"><div class="rvin" id="rvin">${reportHtml(o)}</div></div><p class="m">${S.zoom?'Originalgröße. Seitlich wischen.':'Verkleinerte A4-Vorschau. ⤢ oben rechts zeigt Originalgröße.'} ${APP?'„PDF“ erstellt die PDF-Datei und öffnet das Teilen-Menü (Mail, Dateien, AirDrop).':'Die echte App erzeugt daraus ein PDF.'}</p>`,
   foot:`<button class="btn" data-a="pdf">PDF</button><button class="btn" data-a="share">Teilen</button><button class="btn p" data-a="close" ${o.round.done?'disabled':''}>${o.round.done?'Abgeschlossen':'Prüfrunde abschließen'}</button>`}},
  mt(){const rows=allDefects();return{t:'Mängeltabelle',sub:'Offene Mängel aller Anlagen',back:'home',body:`
   <div class="chips"><button class="chip" data-a="mfo" data-v="" aria-pressed="${!S.mf.o}">Alle Aufträge</button>${S.orders.map(o=>`<button class="chip" data-a="mfo" data-v="${esc(o.id)}" aria-pressed="${S.mf.o===o.id}">${esc(o.nr||o.title)}</button>`).join('')}</div>
@@ -557,12 +561,12 @@ const hm=t=>{const d=new Date(t);return String(d.getHours()).padStart(2,'0')+':'
 function autoTime(o){const r=o.round;if(r.tman)return;const ts=[];o.sites.filter(s=>!r.sel.length||r.sel.includes(s.id)).forEach(s=>Object.values(s.res).forEach(x=>{if(x.ts)ts.push(x.ts)}));if(!ts.length)return;const a=Math.min(...ts),b=Math.max(...ts);r.from=hm(a);r.to=hm(b);r.date=dstr(new Date(a));r.auto=true}
 const hmOf=o=>{const r=o.round;if(r.hmv!=null)return r.hmv;return[...new Set(o.sites.filter(s=>r.sel.includes(s.id)&&s.hm?.n).map(s=>s.hm.n))].join(', ')};
 const unit=(v,u)=>/^[-+]?\d+([.,]\d+)?$/.test(String(v).trim())?String(v).trim()+' '+u:String(v);
-async function wx(o){const r=o.round;const s=o.sites.find(x=>r.sel.includes(x.id)&&x.a)||o.sites.find(x=>x.a);
+async function wx(o){const r=o.round;const s=o.sites.find(x=>r.sel.includes(x.id)&&adr(x))||o.sites.find(x=>adr(x));
  if(!s){toast('Für den Wetterabruf fehlt die Adresse des Platzes.');return}if(!r.date){toast('Bitte zuerst das Prüfdatum eintragen.');return}
  if(navigator.onLine===false){toast('Kein Internet. Bitte die Werte von Hand eintragen.');return}
  toast('Wetterdaten werden abgerufen …');
- try{let g=s.geo;if(!g||g.a!==s.a){const q=async t=>(await(await fetch('https://nominatim.openstreetmap.org/search?format=json&limit=1&countrycodes=de&q='+encodeURIComponent(t))).json())[0];
-   let x=await q(s.a);if(!x){const m=s.a.match(/\d{5}\s+[^,]+/);if(m)x=await q(m[0])}if(!x)throw new Error('Adresse nicht gefunden');g=s.geo={a:s.a,lat:(+x.lat).toFixed(4),lon:(+x.lon).toFixed(4)}}
+ try{let g=s.geo;if(!g||g.a!==adr(s)){const q=async t=>(await(await fetch('https://nominatim.openstreetmap.org/search?format=json&limit=1&countrycodes=de&q='+encodeURIComponent(t))).json())[0];
+   let x=await q(adr(s));if(!x){const m=plzOrt(s)||(adr(s).match(/\d{5}\s+[^,]+/)||[])[0];if(m)x=await q(m)}if(!x)throw new Error('Adresse nicht gefunden');g=s.geo={a:adr(s),lat:(+x.lat).toFixed(4),lon:(+x.lon).toFixed(4)}}
   const w=await(await fetch(`https://api.brightsky.dev/weather?lat=${g.lat}&lon=${g.lon}&date=${r.date}&tz=Europe/Berlin`)).json();
   const mm=t=>{const[h,m]=(t||'').split(':').map(Number);return isNaN(h)?null:h*60+(m||0)};const a=mm(r.from),b=mm(r.to);const mid=a!=null&&b!=null?(a+b)/2:a??b??720;
   const rec=(w.weather||[]).filter(x=>x.temperature!=null||x.relative_humidity!=null).map(x=>({x,d:Math.abs(mm(x.timestamp.slice(11,16))-mid)})).sort((p,q)=>p.d-q.d)[0]?.x;
@@ -582,7 +586,7 @@ function reportHtml(o){const r=o.round,me=S.me,cl=o.cl,hide=true;const sites=o.s
  const N=sites.length+3;
  const firm=[me.n,me.a,me.t,me.m,me.w].filter(Boolean).map(esc).join(' · ');
  const pg=(i,body)=>`<section class="pg"><div class="ph"><img src="${meLogo()}" alt="Logo Auftragnehmer"><div>Prüfbericht ${esc(PRUEF[r.kind])}<br>Auftrag ${esc(o.nr||'ohne Nummer')} · ${de(r.date)}</div></div><div class="pc">${body}</div><div class="pf"><span>${firm}</span><span class="pno" style="white-space:nowrap">Seite ${i} von ${N}</span></div></section>`;
- const party=(h,x)=>`<div class="box"><span class="h">${h}</span><strong>${esc(x.n)}</strong><br>${esc(x.a)||'<span style="color:#8a96a3">Adresse fehlt</span>'}${x.p?'<br>Ansprechpartner/in: '+esc(x.p):''}${x.t?'<br>Tel. '+esc(x.t):''}${x.m?'<br>'+esc(x.m):''}${x.w?'<br>'+esc(x.w):''}</div>`;
+ const party=(h,x)=>`<div class="box"><span class="h">${h}</span><strong>${esc(x.n)}</strong><br>${[x.a,plzOrt(x)].filter(v=>v&&v.trim()).map(esc).join('<br>')||'<span style="color:#8a96a3">Adresse fehlt</span>'}${x.p?'<br>Ansprechpartner/in: '+esc(x.p):''}${x.t?'<br>Tel. '+esc(x.t):''}${x.m?'<br>'+esc(x.m):''}${x.w?'<br>'+esc(x.w):''}</div>`;
  const title=`<section class="pg"><div class="pc"><div class="tlogo"><img src="${meLogo()}" alt="Logo Auftragnehmer"><div class="clogo">${cl.logo?`<img src="${cl.logo}" alt="Logo Auftraggeber">`:'Logo Auftraggeber'}</div></div>
   <div class="cover"><div class="kick">Prüfbericht</div><h1>${esc(o.rt||o.title)}</h1><p>${esc(PRUEF[r.kind])} · ${de(r.date)} · Auftrag ${esc(o.nr||'ohne Nummer')}</p>${o.rt&&o.rt!==o.title?`<p style="margin-top:6px">${esc(o.title)}</p>`:''}</div>
   <div class="two">${party('Auftraggeber',cl)}${party('Auftragnehmer',me)}</div>
@@ -595,7 +599,7 @@ function reportHtml(o){const r=o.round,me=S.me,cl=o.cl,hide=true;const sites=o.s
  const over=pg(2,`<h2>Übersicht</h2><p style="margin:0 0 12px">${tot.n} Prüfpunkte bewertet: ${tot.ok} in Ordnung, ${tot.nio} nicht in Ordnung, ${tot.rot} zu beheben.${tot.hin?` Zusätzlich ${tot.hin===1?'ein Hinweis':tot.hin+' Hinweise'} an den Betreiber ohne Bewertung.`:''}</p>
   <table><tr><th>Anlage</th><th style="text-align:right">Grün</th><th style="text-align:right">Orange</th><th style="text-align:right">Rot</th><th>Gesamt</th></tr>${sites.map(s=>{const x=sstat(s);const w=worst(x);return`<tr><td>${esc(s.n)}</td><td class="n">${x.ok}</td><td class="n">${x.nio}</td><td class="n">${x.rot}</td><td style="white-space:nowrap">${x.n-x.na>0?dot(w)+LV[w][0]:'nicht geprüft'}</td></tr>`}).join('')}</table>
 `);
- const sitePages=sites.map((s,si)=>pg(si+3,`<h2>${esc(s.n)}</h2><div style="color:#5a6977">${esc(s.a)}${s.hm?.n?' · Hausmeister: '+esc(s.hm.n)+(s.hm.t?', '+esc(s.hm.t):''):''}</div>${units(s).map(u=>{const d=dev(s,u);const rows=rowsOf(s,u);if(!rows.length||rows.every(z=>z.l==='na'&&!z.r.s&&hide))return'';
+ const sitePages=sites.map((s,si)=>pg(si+3,`<h2>${esc(s.n)}</h2><div style="color:#5a6977">${esc(adr(s))}${s.hm?.n?' · Hausmeister: '+esc(s.hm.n)+(s.hm.t?', '+esc(s.hm.t):''):''}</div>${units(s).map(u=>{const d=dev(s,u);const rows=rowsOf(s,u);if(!rows.length||rows.every(z=>z.l==='na'&&!z.r.s&&hide))return'';
   return`<div class="ub">${esc(d?d.nr+' '+d.n+dq(d):'Allgemeine Prüfpunkte')}<span>${d?esc(dlab(d))+(dnorm(d)?' · '+esc(dnorm(d)):''):'Umfeld, Wege, Sauberkeit'}</span></div><table><tr><th style="width:24px"></th><th style="width:22%">Prüfpunkt</th><th>Bemerkung</th><th style="width:30%">Maßnahme</th></tr>${rows.map(({q,r,l})=>`<tr><td>${dot(l)}</td><td>${esc(q.t)}${sinceTxt(r)?`<br><span style="color:#cf2f27;font-size:11px;font-weight:700">${sinceTxt(r)}</span>`:''}</td><td>${l==='na'?'<span style="color:#8a96a3">entfällt</span> ':''}${l==='hin'?'<b style="color:#154d7c">Hinweis, ohne Bewertung:</b> ':''}${esc(r.note)}</td><td>${esc(r.meas)}</td></tr>${phs(r).length?`<tr class="phr"><td></td><td colspan="3">${phs(r).map((u,i)=>`<img src="${u}" alt="Foto ${i+1}">`).join('')}</td></tr>`:''}`).join('')}</table>`}).join('')}`));
  const fin=pg(N,`${`<h3>Akute Mängel, sofort zu beheben (${reds.length})</h3>${reds.length?`<table><tr><th>Anlage</th><th>Gerät / Bereich</th><th>Prüfpunkt</th><th>Mangel</th><th>Maßnahme</th><th>Besteht seit</th></tr>${reds.map(z=>`<tr><td>${esc(z.s.n)}</td><td>${esc(z.d?z.d.nr+' '+z.d.n+dq(z.d):'Allgemein')}</td><td>${esc(z.q.t)}</td><td>${esc(z.r.note)}</td><td>${esc(z.r.meas)}</td><td style="white-space:nowrap">${z.r.carry==='weiter'&&z.r.since?de(z.r.since):'neu'}</td></tr>`).join('')}</table>`:'<p>Keine akuten Mängel festgestellt.</p>'}${hins.length?`<h3>Hinweise an den Betreiber (${hins.length})</h3><table><tr><th>Anlage</th><th>Hinweis</th><th>Empfehlung</th></tr>${hins.map(z=>`<tr><td>${esc(z.s.n)}</td><td>${esc(z.r.note)}</td><td>${esc(z.r.meas)}</td></tr>`).join('')}</table>`:''}`}
   <p style="margin-top:22px">${reds.length?'Die Geräte mit akuten Mängeln sind bis zur Beseitigung zu sperren. ':''}${tot.nio?(tot.nio===1?'1 Mangel ist':tot.nio+' Mängel sind')+' mittelfristig zu beheben.':''}</p>
@@ -648,6 +652,28 @@ function paginate(){const root=document.getElementById('rvin');if(!root)return;c
   const lc=pc.lastElementChild;if(lc&&lc.classList.contains('ub')&&pc.children.length>1)npc.prepend(lc);
   if(!npc.children.length)nw.remove()}
  const ps=[...root.querySelectorAll('section.pg')];ps.forEach((x,i)=>{const n=x.querySelector('.pno');if(n)n.textContent=`Seite ${i+1} von ${ps.length}`})}
+/* PDF direkt in der App erzeugen (iPhone-App kann nicht drucken): jede A4-Seite als Bild, dann Teilen-Menü */
+function loadJs(src){return new Promise((ok,no)=>{if(document.querySelector('script[data-lib="'+src+'"]'))return ok();const e=document.createElement('script');e.src=src;e.dataset.lib=src;e.onload=ok;e.onerror=()=>no(new Error('Baustein fehlt: '+src));document.head.appendChild(e)})}
+let PDFF=null,pdfBusy=false;
+function pdfName(o){return((o.nr?o.nr+' ':'')+(o.rt||o.title||'Pruefbericht')).replace(/[\\/:*?"<>|]+/g,'-').replace(/\s+/g,' ').trim()+'.pdf'}
+async function makePdf(o){await loadJs('lib/html2canvas-pro.min.js');await loadJs('lib/jspdf.umd.min.js');try{await document.fonts?.ready}catch(e){}
+ const src=document.getElementById('rvin');if(!src)throw new Error('Bericht nicht gefunden');
+ const box=document.createElement('div');box.className='rvin';box.style.cssText='position:fixed;left:-20000px;top:0;width:794px;transform:none;background:#fff';box.innerHTML=src.innerHTML;document.body.appendChild(box);
+ try{await Promise.all([...box.querySelectorAll('img')].map(i=>i.complete?0:new Promise(r=>{i.onload=i.onerror=r})));
+  const pdf=new window.jspdf.jsPDF({unit:'mm',format:'a4',compress:true});const ps=[...box.querySelectorAll('.pg')];
+  for(let i=0;i<ps.length;i++){const pg=ps[i];pg.style.boxShadow='none';pg.style.margin='0';toast(`PDF wird erstellt … Seite ${i+1} von ${ps.length}`);
+   const c=await window.html2canvas(pg,{scale:2,backgroundColor:'#fff',useCORS:true,logging:false});
+   if(i)pdf.addPage('a4');let w=210,h=c.height*210/c.width;if(h>297){w=w*297/h;h=297}
+   pdf.addImage(c.toDataURL('image/jpeg',0.82),'JPEG',(210-w)/2,0,w,h,undefined,'FAST');c.width=c.height=0}
+  pdf.setProperties({title:(o.rt||o.title||'Prüfbericht'),author:S.me.n||'',subject:'Prüfbericht'});
+  return new File([pdf.output('blob')],pdfName(o),{type:'application/pdf'})}finally{box.remove()}}
+async function sharePdf(f){if(navigator.canShare?.({files:[f]})){try{await navigator.share({files:[f],title:f.name});return true}catch(e){if(e.name==='AbortError')return true;if(e.name!=='NotAllowedError')throw e;return false}}
+ const u=URL.createObjectURL(f),a=document.createElement('a');a.href=u;a.download=f.name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),60000);toast('PDF gespeichert: '+f.name);return true}
+async function pdfOut(o){if(pdfBusy)return;
+ if(PDFF&&PDFF.o===o.id&&Date.now()-PDFF.t<120000){const f=PDFF.f;PDFF=null;try{await sharePdf(f)}catch(e){toast('Teilen fehlgeschlagen: '+e.message)}return}
+ pdfBusy=true;toast('PDF wird erstellt …');let f;
+ try{f=await makePdf(o)}catch(e){pdfBusy=false;toast('PDF konnte nicht erstellt werden ('+e.message+'). Das Druckmenü öffnet sich.');setTimeout(()=>window.print(),400);return}
+ pdfBusy=false;try{if(!await sharePdf(f)){PDFF={o:o.id,f,t:Date.now()};toast('PDF ist fertig. Tippe nochmal auf „PDF“, um es zu teilen.')}}catch(e){PDFF={o:o.id,f,t:Date.now()};toast('PDF ist fertig. Tippe nochmal auf „PDF“, um es zu teilen.')}}
 function fit(){const rv=document.getElementById('rv'),ri=document.getElementById('rvin');if(!rv||!ri)return;const k=S.zoom?1:Math.min(1,rv.clientWidth/794);ri.style.transform=k<1?`scale(${k})`:'';rv.style.height=Math.ceil(ri.scrollHeight*k)+'px'}
 app.addEventListener('load',e=>{if(e.target.tagName==='IMG')fit()},true);
 /* Fotos beim Speichern verkleinern: lange Seite höchstens 1600 px, Ziel höchstens 300 KB je Foto */
@@ -688,22 +714,22 @@ app.addEventListener('click',async e=>{const b=e.target.closest('[data-a]');if(!
  case'irm':{const d=owner(site(),S.u);ensureItems(d);d.items=d.items.filter(x=>x.id!==v);keep=true;break}
  case'ied':S.ied=v;keep=true;break;
  case'qty':{const d=dev(site(),S.u);d.q=Math.max(1,(d.q||1)+ +v);keep=true;break}
- case'sedit':{const s=site();S.draft={id:s.id,n:s.n,a:s.a||'',k:s.k,hm:{n:'',t:'',...(s.hm||{})}};S.v='sedit';break}
- case'savesedit':{const s=site(),d=S.draft;Object.assign(s,{n:d.n,a:d.a,hm:d.hm});S.draft=null;S.v='site';toast('Platz gespeichert');break}
+ case'sedit':{const s=site();S.draft={id:s.id,n:s.n,a:s.a||'',plz:s.plz||'',ort:s.ort||'',k:s.k,hm:{n:'',t:'',...(s.hm||{})}};S.v='sedit';break}
+ case'savesedit':{const s=site(),d=S.draft;Object.assign(s,{n:d.n,a:d.a,plz:d.plz,ort:d.ort,hm:d.hm});S.draft=null;S.v='site';toast('Platz gespeichert');break}
  case'sdel':{if(armed!=='sdel'){S.arm='sdel';keep=true;break}const id=S.draft.id;o.sites=o.sites.filter(x=>x.id!==id);o.round.sel=o.round.sel.filter(x=>x!==id);S.draft=null;S.v='order';toast('Platz aus dem Auftrag entfernt');break}
  case'gt':o.round.gt=v;o.round.gx='';keep=true;break;
  case'gxreset':o.round.gx='';keep=true;break;
  case'ireset':{const d=owner(site(),S.u);delete d.items;d.its=Date.now();keep=true;break}
  case'ddel':{if(armed!=='ddel'){S.arm='ddel';keep=true;break}const s=site();s.d=s.d.filter(x=>x.id!==S.u);S.v='site';toast('Gerät entfernt');break}
- case'neword':S.draft={title:'',nr:'',rt:'',dauer:true,cl:{n:'',a:'',p:'',t:'',m:'',w:'',logo:''}};S.v='editorder';break;
- case'editord':S.draft=clone({id:o.id,nr:o.nr||'',rt:o.rt||'',title:o.title,dauer:o.dauer,cl:{w:'',...o.cl}});S.v='editorder';break;
+ case'neword':S.draft={title:'',nr:'',rt:'',dauer:true,cl:{n:'',a:'',plz:'',ort:'',p:'',t:'',m:'',w:'',logo:''}};S.v='editorder';break;
+ case'editord':S.draft=clone({id:o.id,nr:o.nr||'',rt:o.rt||'',title:o.title,dauer:o.dauer,cl:{w:'',plz:'',ort:'',...o.cl}});S.v='editorder';break;
  case'saveord':{const d=S.draft;if(d.id){Object.assign(o,{nr:d.nr,rt:d.rt,title:d.title,dauer:d.dauer,cl:d.cl});S.v='order'}else{const n={id:uid(),nr:d.nr||'',rt:d.rt||'',title:d.title,dauer:d.dauer,cl:d.cl,sites:[],round:{hideNa:true,kind:0,date:dstr(new Date()),from:'',to:'',who:S.orders[0]?.round.who||'',sig:'',sel:[],done:false},hist:[]};S.orders.push(n);S.o=n.id;S.v='order';toast('Auftrag angelegt. Jetzt Plätze hinzufügen.')}S.draft=null;break}
  case'editme':S.draft={...S.me};S.v='me';break;
  case'saveme':S.me=S.draft;S.draft=null;S.v='home';toast('Gespeichert');break;
- case'newsite':S.draft={k:'sp',tpl:'spielplatz',n:'',a:'',hm:{n:'',t:''}};S.v='newsite';break;
+ case'newsite':S.draft={k:'sp',tpl:'spielplatz',n:'',a:'',plz:'',ort:'',hm:{n:'',t:''}};S.v='newsite';break;
  case'dk':S.draft.k=v;S.draft.tpl=TPL[v][0][0];keep=true;break;
  case'dt':S.draft.tpl=v;keep=true;break;
- case'savesite':{const d=S.draft;const s={id:uid(),n:d.n,k:d.k,a:d.a,hm:d.hm,d:[],prev:null,res:{}};o.sites.push(s);const tp=TPL[d.k].find(x=>x[0]===d.tpl)||TPL[d.k][0];tp[2].forEach(x=>{const[t,n]=x.split('*');addDev(s,t,CAT[t][0],+n||1)});S.s=s.id;S.v='site';S.draft=null;if(!tp[2].length)S.sheet={type:'cat',all:false,q:''};else toast(`Platz mit ${tp[2].length} Geräten angelegt`);break}
+ case'savesite':{const d=S.draft;const s={id:uid(),n:d.n,k:d.k,a:d.a,plz:d.plz,ort:d.ort,hm:d.hm,d:[],prev:null,res:{}};o.sites.push(s);const tp=TPL[d.k].find(x=>x[0]===d.tpl)||TPL[d.k][0];tp[2].forEach(x=>{const[t,n]=x.split('*');addDev(s,t,CAT[t][0],+n||1)});S.s=s.id;S.v='site';S.draft=null;if(!tp[2].length)S.sheet={type:'cat',all:false,q:''};else toast(`Platz mit ${tp[2].length} Geräten angelegt`);break}
  case'selall':o.round.sel=b.checked?o.sites.map(s=>s.id):[];keep=true;break;
  case'sel':o.round.sel=b.checked?[...new Set([...o.round.sel,v])]:o.round.sel.filter(x=>x!==v);keep=true;break;
  case'hidena':o.round.hideNa=b.checked;keep=true;break;
@@ -713,7 +739,7 @@ app.addEventListener('click',async e=>{const b=e.target.closest('[data-a]');if(!
  case'share':{const t=reportText(o);try{await navigator.share({title:'Prüfbericht '+o.title,text:t});return}catch(err){}copyText(t,'Teilen ist in der Vorschau gesperrt. Der Berichtstext wurde kopiert.','Teilen und Kopieren sind hier gesperrt. In der App öffnet sich das Teilen-Menü.');return}
  case'close':{const r=o.round;const sel=o.sites.filter(s=>r.sel.includes(s.id));let m=0;sel.forEach(s=>{const kr={};Object.entries(s.res).forEach(([k,x])=>{if(x.s==='nio'||x.s==='rot'){kr[k]={s:x.s,note:x.note||'',meas:x.meas||'',since:x.since||r.date};m++}});s.prev={date:r.date,kind:PRUEF[r.kind],res:kr};s.res={}});o.hist.unshift({date:r.date,kind:PRUEF[r.kind],n:sel.length,m});o.round={...r,next:'',temp:'',hum:'',wxsrc:'',hmv:null,from:'',to:'',tman:false,auto:false,sig:'',sel:[],done:false,date:dstr(new Date())};S.open={};S.v='order';toast(o.dauer?`Prüfrunde abgeschlossen. ${m} Mängel erscheinen in der nächsten Prüfung.`:'Prüfrunde abgeschlossen.');break}
  case'exp':{const f={type:'hss-pruefauftrag',version:1,exported:new Date().toISOString(),from:o.round.who,order:o};const json=JSON.stringify(f);const name=(o.nr||'auftrag')+'.json';if(await saveFile(name,json,'Auftragsdatei gespeichert'))return;copyText(json,'Teilen ist in der Vorschau gesperrt. Der Dateiinhalt wurde kopiert. In der App geht die Datei per Mail, Teams oder Netzlaufwerk raus.','Export in der Vorschau gesperrt. In der App öffnet sich das Teilen-Menü.');return}
- case'pdf':{const t=document.title;document.title=(o.nr?o.nr+' ':'')+(o.rt||o.title);setTimeout(()=>{window.print();document.title=t},50);return}
+ case'pdf':{if(APP){pdfOut(o);return}const t=document.title;document.title=(o.nr?o.nr+' ':'')+(o.rt||o.title);setTimeout(()=>{window.print();document.title=t},50);return}
  case'backup':{const d={...S,draft:null,sheet:null,v:'home'};const json=JSON.stringify({type:'hss-sicherung',version:1,exported:new Date().toISOString(),data:d});const name='HSS-Sicherung-'+dstr(new Date())+'.json';if(await saveFile(name,json,'Sicherung gespeichert'))return;copyText(json,'Sicherung in die Zwischenablage kopiert.','Sicherung ist hier nicht möglich.');return}
  case'loadsample':S=sample();S.v='home';S.o=S.orders[0].id;toast('Beispieldaten geladen');break;
  case'wipe':{if(armed!=='wipe'){S.arm='wipe';keep=true;break}S=empty();toast('Alle Daten gelöscht');break}
@@ -743,7 +769,7 @@ app.addEventListener('change',async e=>{const t=e.target;
  if(t.dataset.d==='c'&&S.v==='bse'){S.draft.c=t.value;render(true);return}
  if(t.dataset.ph&&t.files[0]){const r=touch(t.dataset.ph);const p=phs(r).slice();let kb=0,n=0;for(const f of t.files){try{const u=await shrink(f);p.push(u);kb+=u.length*.75/1024;n++}catch(err){toast('Ein Foto konnte nicht geladen werden')}}r.photos=p;delete r.photo;if(n)toast(`${n} Foto${n>1?'s':''} gespeichert, verkleinert auf ${Math.round(kb/n)} KB${n>1?' je Foto':''}`);render(true);return}
  if(t.dataset.logo&&t.files[0]){try{const u=await shrink(t.files[0],400,150*1024);if(t.dataset.logo==='cl')S.draft.cl.logo=u;else S.draft.logo=u}catch(err){toast('Logo konnte nicht geladen werden')}render(true);return}
- if(t.dataset.restore&&t.files[0]){try{const j=JSON.parse(await t.files[0].text());if(j.type!=='hss-sicherung'||!j.data?.orders)throw new Error('Keine HSS-Sicherung');S={...j.data,v:'home',draft:null,sheet:null};toast('Sicherung eingelesen: '+S.orders.length+' Aufträge')}catch(err){toast('Datei konnte nicht gelesen werden: '+err.message)}render();return}
+ if(t.dataset.restore&&t.files[0]){try{const j=JSON.parse(await t.files[0].text());if(j.type!=='hss-sicherung'||!j.data?.orders)throw new Error('Keine HSS-Sicherung');S={...j.data,v:'home',draft:null,sheet:null};mig(S);toast('Sicherung eingelesen: '+S.orders.length+' Aufträge')}catch(err){toast('Datei konnte nicht gelesen werden: '+err.message)}render();return}
  if(t.dataset.imp&&t.files[0]){try{const j=JSON.parse(await t.files[0].text());toast(mergeOrder(j.order||j))}catch(err){toast('Datei konnte nicht gelesen werden: '+err.message)}render(true)}});
 const ro=new ResizeObserver(()=>{if(S.v==='rsetup')sig();fit()});ro.observe(app);
 if(APP){app.innerHTML='<div class="empty" style="margin:40px 20px">Daten werden geladen …</div>';(async()=>{try{const x=await Promise.race([IDB.open().then(()=>IDB.get('state')),new Promise((ok,no)=>setTimeout(()=>no(new Error('Zeitüberschreitung')),8000))]);if(x&&x.orders){S=x;mig(S);if(!S.mf)S.mf={o:'',l:''}}IDB.ok=true}catch(e){toast('Gerätespeicher nicht verfügbar. Bitte die App neu öffnen, sonst gehen Eingaben verloren.')}
