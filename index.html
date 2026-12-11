@@ -463,7 +463,7 @@ const V={
   ${g?'':`<div class="lbl">Gerät</div><button class="btn danger" data-a="ddel" style="width:100%">${S.arm==='ddel'?'Wirklich entfernen? Nochmal tippen':'Gerät entfernen'}</button>`}`,
   foot:`<button class="btn p" data-a="go" data-v="unit">Fertig</button>`}},
  sedit(){const d=S.draft;return{t:'Platz bearbeiten',sub:ord().title,back:'site',body:`
-  ${fld('Name','n',d.n)}${afld('',d)}
+  ${fld('Code','code',d.code||'','text','z. B. 2178')}${fld('Name','n',d.n)}${afld('',d)}
   <div class="lbl">Zuständiger Hausmeister</div>
   <div class="g2">${fld('Name','hm.n',d.hm.n)}${fld('Telefon','hm.t',d.hm.t,'tel')}</div>
   <p class="m">Art: ${KIND[d.k]}. Geräte änderst du in der Platzansicht.</p>
@@ -472,6 +472,9 @@ const V={
  editorder(){const d=S.draft;return{t:d.id?'Auftrag bearbeiten':'Neuer Auftrag',sub:'Auftraggeber und Ansprechpartner',back:d.id?'order':'home',body:`
   ${fld('Auftragsname','title',d.title,'text','z. B. Spielplatzkontrolle 2027')}${fld('Auftragsnummer','nr',d.nr||'','text','z. B. HSS-2027-001')}${fld('Titel des Prüfberichts','rt',d.rt||'','text','z. B. Quartalsprüfung der Spielplätze Musterhausen Q4')}
   <label class="check"><input type="checkbox" data-d="dauer" ${d.dauer?'checked':''}> Dauerauftrag (Mängel gehen in die nächste Prüfung)</label>
+  <div class="lbl">Wievielte Prüfung im Kalenderjahr</div><div class="chips">${[0,1,2,3,4].map(n=>`<button class="chip" data-a="pno" data-v="${n}" aria-pressed="${(d.pn||0)===n}">${n?n+'.':'ohne'}</button>`).join('')}</div>
+  <p class="m" style="margin-top:4px">Erscheint im Dateinamen, z. B. „1. Quartalsprüfung 2026 Spielgeräte …“.</p>
+  <label class="check"><input type="checkbox" data-d="einzeln" ${d.einzeln?'checked':''}> Jeder Platz als eigener Bericht (eine PDF-Datei je Platz)</label>
   <div class="lbl">Auftraggeber</div>
   ${fld('Name','cl.n',d.cl.n)}${afld('cl.',d.cl)}${fld('Ansprechpartner/in','cl.p',d.cl.p)}
   <div class="g2">${fld('Telefon','cl.t',d.cl.t,'tel')}${fld('E-Mail','cl.m',d.cl.m,'email')}</div>${fld('Website','cl.w',d.cl.w||'','url','z. B. www.musterhausen.de')}
@@ -495,7 +498,7 @@ const V={
   <div class="lbl">Art</div><div class="chips">${Object.entries(KIND).map(([k,l])=>`<button class="chip" data-a="dk" data-v="${k}" aria-pressed="${d.k===k}">${l}</button>`).join('')}</div>
   <div class="lbl">Vorlage</div><div class="chips">${TPL[d.k].map(t=>`<button class="chip" data-a="dt" data-v="${t[0]}" aria-pressed="${tp[0]===t[0]}">${esc(t[1])}</button>`).join('')}</div>
   <p class="m">${tp[2].length?'Enthält: '+esc(tp[2].map(t=>{const[c,n]=t.split('*');return(n?n+' × ':'')+CAT[c][0]}).join(', '))+'. Du kannst danach Geräte entfernen oder ergänzen.':'Geräte wählst du danach aus dem Katalog.'}</p>
-  ${fld('Name','n',d.n,'text','z. B. Spielplatz Rosengarten')}${afld('',d)}
+  ${fld('Code','code',d.code||'','text','z. B. 2178')}${fld('Name','n',d.n,'text','z. B. Spielplatz Rosengarten')}${afld('',d)}
   <div class="lbl">Zuständiger Hausmeister</div><div class="g2">${fld('Name','hm.n',d.hm.n)}${fld('Telefon','hm.t',d.hm.t,'tel')}</div>`,
   foot:`<button class="btn p" data-a="savesite" ${d.n?'':'disabled'}>Platz anlegen</button>`}},
  rsetup(){const o=ord(),r=o.round;autoTime(o);const ok=r.sel.length&&r.date&&r.from&&r.to&&r.who&&r.sig;return{t:'Bericht erstellen',sub:o.title,back:'order',body:`
@@ -516,7 +519,7 @@ const V={
   ${ok?'':'<p class="m">Für den Bericht fehlen noch: '+[!r.sel.length&&'Platzauswahl',!(r.date&&r.from&&r.to)&&'Prüfzeit',!r.who&&'Prüfer/in',!r.sig&&'Unterschrift'].filter(Boolean).join(', ')+'.</p>'}`,
   foot:`<button class="btn p" data-a="go" data-v="report" ${ok?'':'disabled'}>Bericht ansehen</button>`}},
  report(){const o=ord();return{t:'Bericht ansehen',sub:(o.nr?o.nr+' · ':'')+o.title,back:'rsetup',right:'zoom',body:`<div class="rv${S.zoom?' z':''}" id="rv"><div class="rvin" id="rvin">${reportHtml(o)}</div></div><p class="m">${S.zoom?'Originalgröße. Seitlich wischen.':'Verkleinerte A4-Vorschau. ⤢ oben rechts zeigt Originalgröße.'} „Bericht senden“ erstellt das PDF und öffnet das Teilen-Menü: Mail, WhatsApp, In Dateien sichern oder Drucken.</p>`,
-  foot:`<button class="btn p" data-a="pdf">${PDFF&&PDFF.o===o.id?'PDF jetzt senden':'Bericht senden'}</button><button class="btn" data-a="close" ${o.round.done?'disabled':''}>${o.round.done?'Abgeschlossen':'Prüfrunde abschließen'}</button>`}},
+  foot:`<button class="btn p" data-a="pdf">${PDFF&&PDFF.o===o.id?'PDF jetzt senden':o.einzeln&&o.round.sel.length>1?o.round.sel.length+' Berichte senden':'Bericht senden'}</button><button class="btn" data-a="close" ${o.round.done?'disabled':''}>${o.round.done?'Abgeschlossen':'Prüfrunde abschließen'}</button>`}},
  mt(){const rows=allDefects();return{t:'Mängeltabelle',sub:'Offene Mängel aller Anlagen',back:'home',body:`
   <div class="chips"><button class="chip" data-a="mfo" data-v="" aria-pressed="${!S.mf.o}">Alle Aufträge</button>${S.orders.map(o=>`<button class="chip" data-a="mfo" data-v="${esc(o.id)}" aria-pressed="${S.mf.o===o.id}">${esc(o.nr||o.title)}</button>`).join('')}</div>
   <div class="chips" style="margin-top:8px"><button class="chip" data-a="mfl" data-v="" aria-pressed="${!S.mf.l}">Alle Stufen</button><button class="chip" data-a="mfl" data-v="rot" aria-pressed="${S.mf.l==='rot'}">${lvdot('rot')}Zu beheben</button><button class="chip" data-a="mfl" data-v="nio" aria-pressed="${S.mf.l==='nio'}">${lvdot('nio')}Nicht in Ordnung</button></div>
@@ -658,7 +661,10 @@ function paginate(){const root=document.getElementById('rvin');if(!root)return;c
 let APPV='';try{if(window.caches)caches.keys().then(ks=>{const v=ks.filter(k=>/^hss-pruefapp-/.test(k)).map(k=>k.slice(13)).sort((a,b)=>b.localeCompare(a,undefined,{numeric:true}))[0];if(v){APPV=v;if(S.v==='me')render()}}).catch(()=>{})}catch(e){}
 function loadJs(src){return new Promise((ok,no)=>{if(document.querySelector('script[data-lib="'+src+'"]'))return ok();const e=document.createElement('script');e.src=src;e.dataset.lib=src;e.onload=ok;e.onerror=()=>no(new Error('Baustein fehlt: '+src));document.head.appendChild(e)})}
 let PDFF=null,pdfBusy=false;
-function pdfName(o){return((o.nr?o.nr+' ':'')+(o.rt||o.title||'Pruefbericht')).replace(/[\\/:*?"<>|]+/g,'-').replace(/\s+/g,' ').trim()+'.pdf'}
+function pdfName(o,sites){const r=o.round;sites=sites||o.sites.filter(s=>r.sel.includes(s.id));const y=(r.date||dstr(new Date())).slice(0,4);
+ const art=sites.length&&sites.every(s=>s.k==='sp')?'Spielgeräte':sites.some(s=>s.k==='sp')?'Spiel- und Sportgeräte':'Sportgeräte';
+ const wer=sites.length===1?[sites[0].code,sites[0].n].filter(Boolean).join(' '):(o.cl.n||o.title)+' ('+sites.length+' Anlagen)';
+ return[(o.pn?o.pn+'. ':'')+PRUEF[r.kind],y,art,wer].join(' ').replace(/[\\/:*?"<>|]+/g,'-').replace(/\s+/g,' ').trim()+'.pdf'}
 const b64=buf=>{let s='';const a=new Uint8Array(buf);for(let i=0;i<a.length;i+=8192)s+=String.fromCharCode.apply(null,a.subarray(i,i+8192));return btoa(s)};
 const FONTB={};
 async function pdfFonts(doc){for(const[n,st]of[['AtkinsonHyperlegible-Regular','normal'],['AtkinsonHyperlegible-Bold','bold']]){if(!FONTB[n]){const r=await fetch('fonts/'+n+'.ttf');if(!r.ok)throw new Error('Schrift fehlt');FONTB[n]=b64(await r.arrayBuffer())}doc.addFileToVFS(n+'.ttf',FONTB[n]);doc.addFont(n+'.ttf','AH',st)}doc.setFont('AH','normal')}
@@ -668,9 +674,9 @@ function pdfImg(src){if(!src)return Promise.resolve(null);if(IMGC.has(src))retur
  const p=new Promise(ok=>{const im=new Image();im.onload=()=>{let data=src,fmt=/^data:image\/png/i.test(src)?'PNG':/^data:image\/jpe?g/i.test(src)?'JPEG':'';
    if(!fmt){try{const c=document.createElement('canvas');c.width=im.naturalWidth;c.height=im.naturalHeight;const g=c.getContext('2d');g.drawImage(im,0,0);data=c.toDataURL('image/png');fmt='PNG'}catch(e){return ok(null)}}
    ok({data,fmt,w:im.naturalWidth||1,h:im.naturalHeight||1})};im.onerror=()=>ok(null);im.src=src});IMGC.set(src,p);return p}
-async function buildPdf(o){await loadJs('lib/jspdf.umd.min.js');await loadJs('lib/jspdf.plugin.autotable.min.js');
+async function buildPdf(o,only){await loadJs('lib/jspdf.umd.min.js');await loadJs('lib/jspdf.plugin.autotable.min.js');
  const {jsPDF}=window.jspdf;const doc=new jsPDF({unit:'mm',format:'a4',compress:true});await pdfFonts(doc);
- const r=o.round,me=S.me,cl=o.cl,sites=o.sites.filter(s=>r.sel.includes(s.id));
+ const r=o.round,me=S.me,cl=o.cl,sites=o.sites.filter(s=>(only||r.sel).includes(s.id));const hmT=r.hmv!=null?r.hmv:[...new Set(sites.filter(s=>s.hm?.n).map(s=>s.hm.n))].join(', ');
  const BL='#154d7c',INK='#1b2733',MUT='#5a6977',LINE='#9fbad3',W=210,M=18,CW=W-2*M,TOP=32,BOT=272;
  const AT=(opt)=>{doc.autoTable({theme:'plain',margin:{left:M,right:M,top:TOP,bottom:297-BOT},styles:{font:'AH',fontSize:9,textColor:INK,cellPadding:{top:1.6,bottom:1.6,left:1.6,right:1.6},overflow:'linebreak',valign:'top'},headStyles:{font:'AH',fontStyle:'bold',textColor:BL,fontSize:8},...opt,
   didDrawCell:d=>{const{doc:x,cell,section}=d;x.setDrawColor(section==='head'?BL:LINE);x.setLineWidth(section==='head'?0.4:0.2);if(!d.row.raw?._noline)x.line(cell.x,cell.y+cell.height,cell.x+cell.width,cell.y+cell.height);opt.didDrawCell&&opt.didDrawCell(d)}});return doc.lastAutoTable.finalY};
@@ -730,7 +736,7 @@ async function buildPdf(o){await loadJs('lib/jspdf.umd.min.js');await loadJs('li
  if(hins.length){h3(`Hinweise an den Betreiber (${hins.length})`);y=AT({startY:y,head:[['Anlage','Hinweis','Empfehlung']],body:hins.map(z=>[z.s.n,z.r.note||'',z.r.meas||''])})}
  const cl2=(reds.length?'Die Geräte mit akuten Mängeln sind bis zur Beseitigung zu sperren. ':'')+(tot.nio?(tot.nio===1?'1 Mangel ist':tot.nio+' Mängel sind')+' mittelfristig zu beheben.':'');
  if(cl2){need(10);y=txt(cl2,M,y+7,{size:9.5,w:CW})}
- const info=[];if(hmOf(o))info.push(['Anwesender Hausmeister zur Prüfzeit',hmOf(o)]);if(r.temp||r.hum)info.push(['Wetterbedingungen zum Prüftermin',[r.temp&&'Temperatur '+unit(r.temp,'°C'),r.hum&&'Luftfeuchtigkeit '+unit(r.hum,'%')].filter(Boolean).join(', ')+(r.wxsrc?'\n'+r.wxsrc:'')]);info.push(['Prüfart',PRUEF[r.kind]]);
+ const info=[];if(hmT)info.push(['Anwesender Hausmeister zur Prüfzeit',hmT]);if(r.temp||r.hum)info.push(['Wetterbedingungen zum Prüftermin',[r.temp&&'Temperatur '+unit(r.temp,'°C'),r.hum&&'Luftfeuchtigkeit '+unit(r.hum,'%')].filter(Boolean).join(', ')+(r.wxsrc?'\n'+r.wxsrc:'')]);info.push(['Prüfart',PRUEF[r.kind]]);
  y=AT({startY:y+4,body:info,columnStyles:{0:{cellWidth:CW*0.34,textColor:MUT}},styles:{font:'AH',fontSize:9.5,textColor:INK,cellPadding:2}});
  need(42);y+=10;const sw=(CW-14)/2;const sg=await pdfImg(r.sig);if(sg){const[w,h]=fit(sg,sw,22);doc.addImage(sg.data,sg.fmt,M,y+22-h,w,h)}
  col(INK,'setDrawColor');doc.setLineWidth(0.3);doc.line(M,y+23,M+sw,y+23);doc.line(M+sw+14,y+23,W-M,y+23);
@@ -741,15 +747,15 @@ async function buildPdf(o){await loadJs('lib/jspdf.umd.min.js');await loadJs('li
   if(i>1){if(logo){const[w,h]=fit(logo,42,10);doc.addImage(logo.data,logo.fmt,M,12+(10-h)/2,w,h)}txt(['Prüfbericht '+PRUEF[r.kind],'Auftrag '+(o.nr||'ohne Nummer')+' · '+de(r.date)],W-M,15,{size:8,color:MUT,align:'right',lh:1.3});col(BL,'setDrawColor');doc.setLineWidth(0.5);doc.line(M,24.5,W-M,24.5)}
   col(BL,'setDrawColor');doc.setLineWidth(0.3);doc.line(M,281,W-M,281);txt(firm,M,285,{size:7,color:MUT,w:CW-28,lh:1.3});txt(`Seite ${i} von ${N}`,W-M,285,{size:7.5,color:MUT,align:'right'})}
  doc.setProperties({title:o.rt||o.title||'Prüfbericht',author:me.n||'',subject:'Prüfbericht '+PRUEF[r.kind],creator:'HSS Prüf-App'});
- return new File([doc.output('blob')],pdfName(o),{type:'application/pdf'})}
+ return new File([doc.output('blob')],pdfName(o,sites),{type:'application/pdf'})}
 /* Senden: Teilen-Menü des Handys (Mail, WhatsApp, Dateien, Drucken); am PC Download */
-async function sharePdf(f){if(!APP&&window.claude?.use){const dl=await window.claude.use('downloads');if(dl){try{await dl.save({filename:f.name,data:f});return true}catch(e){if(e?.code==='declined')return true;toast('PDF konnte nicht gespeichert werden ('+(e?.code||e?.message||e)+')');return true}}}
- if(navigator.canShare?.({files:[f]})){try{await navigator.share({files:[f],title:f.name});return true}catch(e){if(e.name==='AbortError')return true;if(e.name!=='NotAllowedError')throw e;return false}}
- const u=URL.createObjectURL(f),a=document.createElement('a');a.href=u;a.download=f.name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),60000);toast('PDF gespeichert: '+f.name);return true}
+async function sharePdf(fs){fs=[].concat(fs);const f=fs[0];if(!APP&&window.claude?.use){const dl=await window.claude.use('downloads');if(dl){try{for(const x of fs)await dl.save({filename:x.name,data:x});return true}catch(e){if(e?.code==='declined')return true;toast('PDF konnte nicht gespeichert werden ('+(e?.code||e?.message||e)+')');return true}}}
+ if(navigator.canShare?.({files:fs})){try{await navigator.share({files:fs,title:fs.length>1?fs.length+' Prüfberichte':f.name});return true}catch(e){if(e.name==='AbortError')return true;if(e.name!=='NotAllowedError')throw e;return false}}
+ for(const x of fs){const u=URL.createObjectURL(x),a=document.createElement('a');a.href=u;a.download=x.name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),60000);await new Promise(z=>setTimeout(z,300))}toast(fs.length>1?fs.length+' PDFs gespeichert':'PDF gespeichert: '+f.name);return true}
 async function pdfOut(o){if(pdfBusy)return;
  if(PDFF&&PDFF.o===o.id){const f=PDFF.f;PDFF=null;render(true);try{await sharePdf(f)}catch(e){toast('Senden fehlgeschlagen: '+e.message)}return}
  pdfBusy=true;toast('PDF wird erstellt …');let f;
- try{f=await buildPdf(o)}catch(e){pdfBusy=false;console.error(e);toast('PDF konnte nicht erstellt werden: '+e.message);return}
+ try{const sel=o.sites.filter(s=>o.round.sel.includes(s.id)).map(s=>s.id);if(o.einzeln&&sel.length>1){f=[];for(let i=0;i<sel.length;i++){toast(`PDF ${i+1} von ${sel.length} wird erstellt …`);f.push(await buildPdf(o,[sel[i]]))}}else f=await buildPdf(o)}catch(e){pdfBusy=false;console.error(e);toast('PDF konnte nicht erstellt werden: '+e.message);return}
  pdfBusy=false;let ok=false;try{ok=await sharePdf(f)}catch(e){}
  if(!ok){PDFF={o:o.id,f};toast('PDF ist fertig. Tippe auf „PDF jetzt senden“.');render(true)}}
 function fit(){const rv=document.getElementById('rv'),ri=document.getElementById('rvin');if(!rv||!ri)return;const k=S.zoom?1:Math.min(1,rv.clientWidth/794);ri.style.transform=k<1?`scale(${k})`:'';rv.style.height=Math.ceil(ri.scrollHeight*k)+'px'}
@@ -769,6 +775,7 @@ app.addEventListener('click',async e=>{const b=e.target.closest('[data-a]');if(!
  case'reset':if(APP)return;S=sample();S.v='home';toast('Beispieldaten wiederhergestellt');break;
  case'ord':S.o=v;S.v='order';break;
  case'pk':o.round.kind=+v;keep=true;break;
+ case'pno':S.draft.pn=+v;keep=true;break;
  case'site':S.s=v;S.v='site';break;
  case'unit':S.u=v;S.v='unit';if(b.dataset.fl)S.flash=true;break;
  case'st':{const r=touch(v);r.s=b.dataset.s;if(r.s==='hin'){S.open[v]=true}else if(r.s==='nio'||r.s==='rot'){S.open[v]=true;if(!r.since)r.since=o.round.date}else{const s=site();const it=itemsOf(s,S.u);const i=it.findIndex(q=>S.u+'|'+q.id===v);const nx=[...it.slice(i+1),...it.slice(0,i)].find(q=>q.c!=='hinw'&&!s.res[S.u+'|'+q.id]?.s);S.jump=nx?S.u+'|'+nx.id:'end';if(!nx)toast('Alle Punkte bewertet. Weiter mit „Nächstes Gerät“.')}keep=true;break}
@@ -792,23 +799,23 @@ app.addEventListener('click',async e=>{const b=e.target.closest('[data-a]');if(!
  case'irm':{const d=owner(site(),S.u);ensureItems(d);d.items=d.items.filter(x=>x.id!==v);keep=true;break}
  case'ied':S.ied=v;keep=true;break;
  case'qty':{const d=dev(site(),S.u);d.q=Math.max(1,(d.q||1)+ +v);keep=true;break}
- case'sedit':{const s=site();S.draft={id:s.id,n:s.n,a:s.a||'',plz:s.plz||'',ort:s.ort||'',k:s.k,hm:{n:'',t:'',...(s.hm||{})}};S.v='sedit';break}
- case'savesedit':{const s=site(),d=S.draft;Object.assign(s,{n:d.n,a:d.a,plz:d.plz,ort:d.ort,hm:d.hm});S.draft=null;S.v='site';toast('Platz gespeichert');break}
+ case'sedit':{const s=site();S.draft={id:s.id,code:s.code||'',n:s.n,a:s.a||'',plz:s.plz||'',ort:s.ort||'',k:s.k,hm:{n:'',t:'',...(s.hm||{})}};S.v='sedit';break}
+ case'savesedit':{const s=site(),d=S.draft;Object.assign(s,{code:(d.code||'').trim(),n:d.n,a:d.a,plz:d.plz,ort:d.ort,hm:d.hm});S.draft=null;S.v='site';toast('Platz gespeichert');break}
  case'sdel':{if(armed!=='sdel'){S.arm='sdel';keep=true;break}const id=S.draft.id;o.sites=o.sites.filter(x=>x.id!==id);o.round.sel=o.round.sel.filter(x=>x!==id);S.draft=null;S.v='order';toast('Platz aus dem Auftrag entfernt');break}
  case'gt':o.round.gt=v;o.round.gx='';keep=true;break;
  case'gxreset':o.round.gx='';keep=true;break;
  case'ireset':{const d=owner(site(),S.u);delete d.items;d.its=Date.now();keep=true;break}
  case'ddel':{if(armed!=='ddel'){S.arm='ddel';keep=true;break}const s=site();s.d=s.d.filter(x=>x.id!==S.u);S.v='site';toast('Gerät entfernt');break}
- case'neword':S.draft={title:'',nr:'',rt:'',dauer:true,cl:{n:'',a:'',plz:'',ort:'',p:'',t:'',m:'',w:'',logo:''}};S.v='editorder';break;
- case'editord':S.draft=clone({id:o.id,nr:o.nr||'',rt:o.rt||'',title:o.title,dauer:o.dauer,cl:{w:'',plz:'',ort:'',...o.cl}});S.v='editorder';break;
+ case'neword':S.draft={title:'',nr:'',rt:'',dauer:true,pn:0,einzeln:false,cl:{n:'',a:'',plz:'',ort:'',p:'',t:'',m:'',w:'',logo:''}};S.v='editorder';break;
+ case'editord':S.draft=clone({id:o.id,nr:o.nr||'',rt:o.rt||'',title:o.title,dauer:o.dauer,pn:o.pn||0,einzeln:!!o.einzeln,cl:{w:'',plz:'',ort:'',...o.cl}});S.v='editorder';break;
  case'odel':{if(armed!=='odel'){S.arm='odel';keep=true;break}const id=S.draft.id;S.orders=S.orders.filter(x=>x.id!==id);S.o=null;S.s=null;S.u=null;S.draft=null;S.v='home';toast('Auftrag entfernt');break}
- case'saveord':{const d=S.draft;if(d.id){Object.assign(o,{nr:d.nr,rt:d.rt,title:d.title,dauer:d.dauer,cl:d.cl});S.v='order'}else{const n={id:uid(),nr:d.nr||'',rt:d.rt||'',title:d.title,dauer:d.dauer,cl:d.cl,sites:[],round:{hideNa:true,kind:0,date:dstr(new Date()),from:'',to:'',who:S.orders[0]?.round.who||'',sig:'',sel:[],done:false},hist:[]};S.orders.push(n);S.o=n.id;S.v='order';toast('Auftrag angelegt. Jetzt Plätze hinzufügen.')}S.draft=null;break}
+ case'saveord':{const d=S.draft;if(d.id){Object.assign(o,{nr:d.nr,rt:d.rt,title:d.title,dauer:d.dauer,pn:d.pn||0,einzeln:!!d.einzeln,cl:d.cl});S.v='order'}else{const n={id:uid(),nr:d.nr||'',rt:d.rt||'',title:d.title,dauer:d.dauer,pn:d.pn||0,einzeln:!!d.einzeln,cl:d.cl,sites:[],round:{hideNa:true,kind:0,date:dstr(new Date()),from:'',to:'',who:S.orders[0]?.round.who||'',sig:'',sel:[],done:false},hist:[]};S.orders.push(n);S.o=n.id;S.v='order';toast('Auftrag angelegt. Jetzt Plätze hinzufügen.')}S.draft=null;break}
  case'editme':S.draft={...S.me};S.v='me';break;
  case'saveme':S.me=S.draft;S.draft=null;S.v='home';toast('Gespeichert');break;
- case'newsite':S.draft={k:'sp',tpl:'spielplatz',n:'',a:'',plz:'',ort:'',hm:{n:'',t:''}};S.v='newsite';break;
+ case'newsite':S.draft={k:'sp',tpl:'spielplatz',code:'',n:'',a:'',plz:'',ort:'',hm:{n:'',t:''}};S.v='newsite';break;
  case'dk':S.draft.k=v;S.draft.tpl=TPL[v][0][0];keep=true;break;
  case'dt':S.draft.tpl=v;keep=true;break;
- case'savesite':{const d=S.draft;const s={id:uid(),n:d.n,k:d.k,a:d.a,plz:d.plz,ort:d.ort,hm:d.hm,d:[],prev:null,res:{}};o.sites.push(s);const tp=TPL[d.k].find(x=>x[0]===d.tpl)||TPL[d.k][0];tp[2].forEach(x=>{const[t,n]=x.split('*');addDev(s,t,CAT[t][0],+n||1)});S.s=s.id;S.v='site';S.draft=null;if(!tp[2].length)S.sheet={type:'cat',all:false,q:''};else toast(`Platz mit ${tp[2].length} Geräten angelegt`);break}
+ case'savesite':{const d=S.draft;const s={id:uid(),code:(d.code||'').trim(),n:d.n,k:d.k,a:d.a,plz:d.plz,ort:d.ort,hm:d.hm,d:[],prev:null,res:{}};o.sites.push(s);const tp=TPL[d.k].find(x=>x[0]===d.tpl)||TPL[d.k][0];tp[2].forEach(x=>{const[t,n]=x.split('*');addDev(s,t,CAT[t][0],+n||1)});S.s=s.id;S.v='site';S.draft=null;if(!tp[2].length)S.sheet={type:'cat',all:false,q:''};else toast(`Platz mit ${tp[2].length} Geräten angelegt`);break}
  case'selall':o.round.sel=b.checked?o.sites.map(s=>s.id):[];keep=true;break;
  case'sel':o.round.sel=b.checked?[...new Set([...o.round.sel,v])]:o.round.sel.filter(x=>x!==v);keep=true;break;
  case'hidena':o.round.hideNa=b.checked;keep=true;break;
