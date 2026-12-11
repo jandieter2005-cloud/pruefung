@@ -388,6 +388,9 @@ const dnorm=d=>d.norm??CAT[d.t]?.[2]??'';
 const units=s=>['gen',...s.d.map(d=>d.id)];
 const uname=(st,u)=>u==='gen'?'Allgemeine Prüfpunkte':dev(st,u).n;
 function ustat(st,u){const it=itemsOf(st,u).filter(q=>q.c!=='hinw'||st.res[u+'|'+q.id]?.s);const o={n:0,t:it.length,ok:0,nio:0,rot:0,na:0,hin:0,carry:0};it.forEach(q=>{const k=u+'|'+q.id,r=st.res[k],p=st.prev?.res[k];if(r?.s){o.n++;o[r.s]++}if(p&&p.s!=='ok'&&!r?.carry)o.carry++});return o}
+const scode=s=>s.code?`<span class="pill c-mut" style="margin-right:6px">${esc(s.code)}</span>`:'';
+const sfind=(sites,q)=>{const ws=String(q||'').toLowerCase().split(/\s+/).filter(Boolean);return ws.length?sites.filter(s=>{const h=[s.code,s.n,s.a,s.plz,s.ort].join(' ').toLowerCase();return ws.every(w=>h.includes(w))}):sites};
+const sinput=(id,q,n)=>n>1?`<input type="search" id="${id}" placeholder="Platz suchen: Name oder Code" value="${esc(q||'')}" style="margin-bottom:8px">`:'';
 function sstat(st){const o={n:0,t:0,ok:0,nio:0,rot:0,na:0,hin:0,carry:0};units(st).forEach(u=>{const x=ustat(st,u);for(const k in o)o[k]+=x[k]});return o}
 function ostat(o){const r={n:0,t:0,ok:0,nio:0,rot:0,na:0,hin:0,carry:0};o.sites.forEach(s=>{const x=sstat(s);for(const k in r)r[k]+=x[k]});return r}
 const pc=(a,t)=>t?a/t*100:0;
@@ -430,21 +433,21 @@ const V={
  order(){const o=ord();return{t:o.title,sub:o.cl.n,back:'home',body:`
   <div class="card" style="cursor:default"><div class="row"><b>${esc(o.cl.n)}</b><button class="btn sm" data-a="editord">✎ Auftrag bearbeiten</button></div><div class="m">${o.nr?'Auftrag '+esc(o.nr)+' · ':''}${o.dauer?'Dauerauftrag':'Einzelauftrag'}${o.cl.p?' · '+esc(o.cl.p):''}</div></div>
   <div class="lbl">Prüfart dieser Runde</div><div class="chips">${PRUEF.map((p,i)=>`<button class="chip" data-a="pk" data-v="${i}" aria-pressed="${o.round.kind===i}">${p}</button>`).join('')}</div>
-  <div class="lbl">Plätze</div>
-  ${o.sites.map(s=>{const x=sstat(s);return`<button class="card" data-a="site" data-v="${esc(s.id)}"><div class="row"><b>${esc(s.n)}</b>${pill(x)}</div><div class="m">${KIND[s.k]} · ${s.d.length} Geräte${s.hm?.n?' · Hausmeister '+esc(s.hm.n):''}${s.prev?' · Vorprüfung '+de(s.prev.date):''}</div>${bar(x)}</button>`}).join('')}
+  <div class="lbl">Plätze (${o.sites.length})</div>${sinput('osq',S.osq,o.sites.length)}
+  <div id="osres">${(()=>{const l=sfind(o.sites,S.osq);return(S.osq&&!l.length?'<div class="empty">Kein Platz gefunden.</div>':'')+l.map(s=>{const x=sstat(s);return`<button class="card" data-a="site" data-v="${esc(s.id)}"><div class="row"><b>${scode(s)}${esc(s.n)}</b>${pill(x)}</div><div class="m">${KIND[s.k]} · ${s.d.length} Geräte${s.hm?.n?' · Hausmeister '+esc(s.hm.n):''}${s.prev?' · Vorprüfung '+de(s.prev.date):''}</div>${bar(x)}</button>`}).join('')})()}</div>
   <button class="btn" data-a="newsite" style="width:100%">+ Platz hinzufügen</button>
   <div class="lbl">Abgleich mit anderen Handys</div>
   <div class="sync"><p class="m" style="margin:0 0 10px">Exportiert den Auftrag als Datei. Ein anderes Handy liest sie ein, dabei gilt je Prüfpunkt der neuere Stand.</p>
   <div class="tools"><button class="btn sm" data-a="exp">Auftrag exportieren</button><label class="pbtn">Datei einlesen<input type="file" accept=".json,application/json" data-imp="1"></label></div></div>
   ${o.hist.length?`<div class="lbl">Frühere Prüfrunden</div>${o.hist.map(h=>`<div class="m" style="padding:4px 0">${de(h.date)} · ${esc(h.kind)} · ${h.n} Plätze · ${h.m} Mängel</div>`).join('')}`:''}`,
   foot:`<button class="btn p" data-a="go" data-v="rsetup">Bericht erstellen</button>`}},
- site(){const s=site();return{t:s.n,sub:KIND[s.k]+(adr(s)?' · '+adr(s):''),back:'order',right:'sedit',body:`
+ site(){const s=site();return{t:(s.code?s.code+' · ':'')+s.n,sub:KIND[s.k]+(adr(s)?' · '+adr(s):''),back:'order',right:'sedit',body:`
   ${s.hm?.n?`<div class="m" style="margin-bottom:6px">Zuständiger Hausmeister: <b>${esc(s.hm.n)}</b>${s.hm.t?' · '+esc(s.hm.t):''}</div>`:''}
   ${s.prev?`<div class="m" style="margin-bottom:10px">Vorprüfung: ${de(s.prev.date)}, ${esc(s.prev.kind)}. Offene Mängel daraus sind markiert.</div>`:''}
   ${units(s).map((u,i)=>{const x=ustat(s,u);const d=dev(s,u);return`${i===1?'<div class="lbl">Geräte</div>':''}<button class="card" data-a="unit" data-v="${esc(u)}"${u==='gen'?' style="border-width:2px"':''}><div class="row"><b>${esc(uname(s,u))}${d&&hasQ(d)&&(d.q||1)>1?` <span class="pill c-mut">${d.q} Stück</span>`:''}</b>${pill(x)}</div><div class="m">${u==='gen'?'Zuerst prüfen: Umfeld, Sauberkeit, Wege':esc(dlab(d))+(dnorm(d)?' · '+esc(dnorm(d)):'')+' · Nr. '+esc(d.nr)}</div>${bar(x)}</button>`}).join('')}
   <div class="g2"><button class="btn" data-a="cat">+ Aus Katalog</button><button class="btn" data-a="addeigen">+ Eigenes Gerät</button></div>`}},
  unit(){const s=site(),u=S.u,it=itemsOf(s,u);const x=ustat(s,u);const us=units(s);const nx=us[us.indexOf(u)+1];const d=dev(s,u);
-  return{t:uname(s,u),sub:(d?(hasQ(d)&&(d.q||1)>1?d.q+' Stück · ':'')+(dnorm(d)?dnorm(d)+' · ':'')+'Nr. '+d.nr+' · ':'')+x.n+'/'+x.t+' bewertet',back:'site',right:'dedit',body:(it.length?it.map(q=>itemHtml(s,u,q)).join(''):'<div class="empty">Noch keine Prüfpunkte. Über ✎ oben rechts hinzufügen.</div>')+'<p class="m">Nicht bewertete Punkte gelten im Bericht als „entfällt“.</p>',
+  return{t:uname(s,u),sub:(s.code?s.code+' · ':'')+(d?(hasQ(d)&&(d.q||1)>1?d.q+' Stück · ':'')+(dnorm(d)?dnorm(d)+' · ':'')+'Nr. '+d.nr+' · ':'')+x.n+'/'+x.t+' bewertet',back:'site',right:'dedit',body:(it.length?it.map(q=>itemHtml(s,u,q)).join(''):'<div class="empty">Noch keine Prüfpunkte. Über ✎ oben rechts hinzufügen.</div>')+'<p class="m">Nicht bewertete Punkte gelten im Bericht als „entfällt“.</p>',
   foot:`<button class="btn" data-a="allok" ${x.n===x.t?'disabled':''}>Rest grün</button><button class="btn p nxt" data-a="${nx?'unit':'go'}" data-v="${esc(nx||'site')}"${nx?' data-fl="1"':''}>${nx?`<small>Weiter zu</small><span>${esc(uname(s,nx))}</span>`:'Platz fertig'}</button>`}},
  dedit(){const s=site(),g=S.u==='gen',d=owner(s,S.u),it=itemsOf(s,S.u);const std=d.items&&(g||CAT[d.t]);return{t:g?'Allgemeine Prüfpunkte bearbeiten':'Gerät bearbeiten',sub:s.n,back:'unit',body:`
   ${g?'<p class="m" style="margin-top:0">Gilt nur für diesen Platz.</p>':`<label class="f"><span>Name</span><input type="text" data-dv="n" value="${esc(d.n)}"></label>
@@ -504,7 +507,8 @@ const V={
  rsetup(){const o=ord(),r=o.round;autoTime(o);const ok=r.sel.length&&r.date&&r.from&&r.to&&r.who&&r.sig;return{t:'Bericht erstellen',sub:o.title,back:'order',body:`
   <div class="lbl">Plätze im Bericht</div>
   <label class="check"><input type="checkbox" data-a="selall" ${r.sel.length===o.sites.length?'checked':''}> Alle Plätze des Auftrags</label>
-  ${o.sites.map(s=>{const x=sstat(s);return`<label class="check" style="font-weight:400"><input type="checkbox" data-a="sel" data-v="${esc(s.id)}" ${r.sel.includes(s.id)?'checked':''}> ${esc(s.n)} <span class="m">(${x.n}/${x.t})</span></label>`}).join('')}
+  ${sinput('rsq',S.rsq,o.sites.length)}<div id="rsres">${(()=>{const l=sfind(o.sites,S.rsq);return(S.rsq?(l.length?`<button class="link" data-a="selhit">Alle ${l.length} Treffer auswählen</button>`:'<div class="empty">Kein Platz gefunden.</div>'):'')+l.map(s=>{const x=sstat(s);return`<label class="check" style="font-weight:400"><input type="checkbox" data-a="sel" data-v="${esc(s.id)}" ${r.sel.includes(s.id)?'checked':''}> ${scode(s)}${esc(s.n)} <span class="m">(${x.n}/${x.t})</span></label>`}).join('')})()}</div>
+  ${S.rsq&&r.sel.length?`<p class="m">Ausgewählt: ${r.sel.length} von ${o.sites.length} Plätzen.</p>`:''}
   <div class="lbl">Prüfgrundlage im Bericht</div><div class="chips"><button class="chip" data-a="gt" data-v="sp" aria-pressed="${gtype(o)==='sp'}">Nur Spielplätze</button><button class="chip" data-a="gt" data-v="all" aria-pressed="${gtype(o)==='all'}">Allgemein (alle Anlagen)</button></div>
   <label class="t" style="margin-top:8px"><span>Text, frei änderbar</span><textarea data-r="gx" style="min-height:150px">${esc(gtext(o))}</textarea></label>${r.gx?'<button class="link" data-a="gxreset">Grundtext wiederherstellen</button>':''}
   <div class="lbl">Prüfzeit</div>${r.auto&&!r.tman?'<p class="m" style="margin:0 0 6px">Aus der ersten und letzten Bewertung übernommen. Du kannst sie ändern.</p>':''}
@@ -528,7 +532,7 @@ const V={
   foot:`<button class="btn p" data-a="mtcopy" ${rows.length?'':'disabled'}>Als Tabelle kopieren (Excel)</button>`}},
  bsl(){const q=(S.bsq||'').toLowerCase();const l=S.bs.filter(b=>!q||(b.t+' '+btext(b)+' '+b.m+' '+CATS[b.c]).toLowerCase().includes(q));return{t:'Textbausteine',sub:S.bs.length+' Bausteine in '+Object.keys(CATS).length+' Kategorien',back:'home',body:`
   <input type="search" id="bslq" placeholder="Bausteine durchsuchen" value="${esc(S.bsq||'')}">
-  ${Object.entries(CATS).map(([c,lab])=>{const xs=l.filter(b=>b.c===c);return xs.length?`<details ${q?'open':''}><summary>${esc(lab)} <span class="m">(${xs.length})</span></summary>${xs.map(b=>`<button class="bs ${b.l==='rot'?'r':''}" data-a="bse" data-v="${esc(b.id)}"><b>${esc(b.t)}${b.x?' <span class="m">(bei der Prüfung ausgeblendet)</span>':''}</b><i>${esc(btext(b))}</i><i>Maßnahme: ${esc(b.m)}</i></button>`).join('')}</details>`:''}).join('')||'<div class="empty">Kein Baustein gefunden.</div>'}
+  <div id="bslres">${Object.entries(CATS).map(([c,lab])=>{const xs=l.filter(b=>b.c===c);return xs.length?`<details ${q?'open':''}><summary>${esc(lab)} <span class="m">(${xs.length})</span></summary>${xs.map(b=>`<button class="bs ${b.l==='rot'?'r':''}" data-a="bse" data-v="${esc(b.id)}"><b>${esc(b.t)}${b.x?' <span class="m">(bei der Prüfung ausgeblendet)</span>':''}</b><i>${esc(btext(b))}</i><i>Maßnahme: ${esc(b.m)}</i></button>`).join('')}</details>`:''}).join('')||'<div class="empty">Kein Baustein gefunden.</div>'}</div>
   <button class="link" data-a="bsreset">${S.arm==='bsreset'?'Wirklich alle Änderungen verwerfen? Nochmal tippen':'Standard-Bausteine wiederherstellen'}</button>`,
   foot:`<button class="btn p" data-a="bsnew">Neuer Baustein</button>`}},
  bse(){const d=S.draft;return{t:d.isNew?'Neuer Baustein':'Baustein bearbeiten',sub:CATS[d.c]||'',back:'bsl',body:`
@@ -621,7 +625,7 @@ function sheetHtml(){const sh=S.sheet;const X=`<button class="ib" data-a="shx" a
   else if(sh.view){body=`<button class="link" data-a="bscat" data-v="">‹ Alle Kategorien</button><div class="lbl" style="margin-top:4px">${esc(CATS[sh.view])}</div>`+vb.filter(b=>b.c===sh.view).map(item).join('')}
   else body=(sh.tag&&CATS[sh.tag]&&cnt(sh.tag)?`<div class="lbl" style="margin-top:0">Passend zu diesem Prüfpunkt</div><button class="bs" style="border-left-color:var(--brand)" data-a="bscat" data-v="${sh.tag}"><b>${esc(CATS[sh.tag])}</b><i>${cnt(sh.tag)} Mängel</i></button>`:'')+`<div class="lbl">Alle Kategorien</div>`+Object.entries(CATS).filter(([id])=>cnt(id)).map(([id,l])=>`<button class="bs" style="border-left-color:var(--line)" data-a="bscat" data-v="${id}"><b>${esc(l)}</b><i>${cnt(id)} Mängel</i></button>`).join('');
   return`<div class="sheet" data-a="shbg"><div role="dialog" aria-label="Textbausteine"><div class="row"><h2>Textbausteine</h2>${X}</div><p class="m" style="margin:0 0 10px">Mangel antippen. Normverweise vor Einsatz fachlich prüfen.</p>
-  <input type="search" id="bsq" placeholder="Alle ${vb.length} Mängel durchsuchen" value="${esc(sh.q||'')}"><div style="height:6px"></div>${body}</div></div>`}
+  <input type="search" id="bsq" placeholder="Alle ${vb.length} Mängel durchsuchen" value="${esc(sh.q||'')}"><div style="height:6px"></div><div id="shres">${body}</div></div></div>`}
  const k=site().k,all=sh.all,q=(sh.q||'').toLowerCase();const fams=all||q?Object.keys(KIND):[k];
  const list=fams.map(f=>{const es=Object.entries(CAT).filter(([,c])=>c[1]===f&&(!q||(c[0]+' '+c[2]+' '+c[4]).toLowerCase().includes(q))).concat(all||q?[]:(ALSO[f]||[]).filter(t=>CAT[t]).map(t=>{const c=[...CAT[t]];c[4]='Ballspiel, z. B. Schulhof';return[t,c]}));if(!es.length)return'';const groups=[...new Set(es.map(([,c])=>c[4]))];
   return`<div class="lbl" style="font-size:16px;color:var(--ink)">${KIND[f]}</div>`+groups.map(g=>`<div class="lbl" style="margin-top:8px">${esc(g)}</div>`+es.filter(([,c])=>c[4]===g).map(([t,c])=>`<button class="bs" style="border-left-color:var(--brand)" data-a="add" data-v="${t}"><b>${esc(c[0])}</b><i>${esc(c[2])} · ${defItems({t}).length} Prüfpunkte</i></button>`).join('')).join('')}).join('');
@@ -629,17 +633,18 @@ function sheetHtml(){const sh=S.sheet;const X=`<button class="ib" data-a="shx" a
  <input type="search" id="catq" placeholder="Gerät oder Norm suchen, z. B. Jugendtor, 748" value="${esc(sh.q||'')}">
  <label class="check"><input type="checkbox" data-a="catall" ${all?'checked':''}> Geräte aller Platzarten zeigen</label>
  <button class="bs" style="border-left-color:var(--acc)" data-a="addeigen"><b>Eigenes Gerät anlegen</b><i>Name, Norm und Prüfpunkte selbst festlegen</i></button>
- ${list||'<div class="empty">Kein Gerät gefunden.</div>'}</div></div>`}
+ <div id="shres">${list||'<div class="empty">Kein Gerät gefunden.</div>'}</div></div></div>`}
 function sig(){const c=document.getElementById('sig');if(!c)return;const o=ord();const b=c.getBoundingClientRect(),dp=devicePixelRatio||1;c.width=b.width*dp;c.height=b.height*dp;const x=c.getContext('2d');x.scale(dp,dp);x.lineWidth=2.4;x.lineCap='round';x.lineJoin='round';x.strokeStyle='#10202f';
  if(o.round.sig){const im=new Image();im.onload=()=>x.drawImage(im,0,0,b.width,b.height);im.src=o.round.sig}
  let dn=false;const p=e=>{const q=c.getBoundingClientRect();return[e.clientX-q.left,e.clientY-q.top]};
  c.onpointerdown=e=>{dn=true;c.setPointerCapture?.(e.pointerId);x.beginPath();x.moveTo(...p(e))};
  c.onpointermove=e=>{if(!dn)return;x.lineTo(...p(e));x.stroke()};
  c.onpointerup=()=>{if(!dn)return;dn=false;o.round.sig=c.toDataURL();save();render(true)}}
-function render(keep){const sc=keep?document.getElementById('bd')?.scrollTop:0;const v=V[S.v]();
+function render(keep){const sc=keep?document.getElementById('bd')?.scrollTop:0;const shOld=app.querySelector('.sheet>div'),shSc=shOld?shOld.scrollTop:0;const v=V[S.v]();
  const L=v.back?`<button class="ib" data-a="go" data-v="${v.back}" aria-label="Zurück">‹</button>`:APP?'':`<button class="ib" data-a="reset" aria-label="Beispieldaten zurücksetzen" title="Beispieldaten zurücksetzen">↺</button>`;
  const RB={me:`<button class="ib" data-a="editme" aria-label="Auftragnehmer bearbeiten" title="Auftragnehmer">⚙</button>`,zoom:`<button class="ib" data-a="zoom" aria-label="Vorschaugröße umschalten" title="Vorschaugröße">${S.zoom?'⤡':'⤢'}</button>`,editord:`<button class="ib" data-a="editord" aria-label="Auftrag bearbeiten" title="Auftrag bearbeiten">✎</button>`,dedit:`<button class="ib" data-a="go" data-v="dedit" aria-label="Prüfpunkte bearbeiten" title="Bearbeiten">✎</button>`,sedit:`<button class="ib" data-a="sedit" aria-label="Platz bearbeiten" title="Platz bearbeiten">✎</button>`}[v.right]||'';
  app.innerHTML=`<div class="top">${L}<h1>${esc(v.t)}<small>${esc(v.sub)}</small></h1>${RB}</div><div class="body" id="bd">${v.body}</div>${v.foot?`<div class="foot">${v.foot}</div>`:''}${S.sheet?sheetHtml():''}`;
+ if(shOld&&S.sheet){const sh=app.querySelector('.sheet>div');if(sh){sh.style.animation='none';sh.scrollTop=shSc}}
  if(keep)document.getElementById('bd').scrollTop=sc;if(S.jump){const bd=document.getElementById('bd');const el=S.jump==='end'?null:document.getElementById('it-'+S.jump);S.jump='';const top=el?bd.scrollTop+el.getBoundingClientRect().top-bd.getBoundingClientRect().top-8:bd.scrollHeight;requestAnimationFrame(()=>bd.scrollTo({top,behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'}))}if(S.v==='rsetup')sig();paginate();fit();showToast();if(S.flash&&S.v==='unit'){S.flash=false;const s=site(),us=units(s),i=us.indexOf(S.u);const f=document.createElement('div');f.className='devflash';f.setAttribute('role','status');f.innerHTML=`<small>${i===0?'Allgemeine Prüfpunkte':'Gerät '+i+' von '+(us.length-1)}</small><b>${esc(uname(s,S.u))}</b>`;app.appendChild(f);app.querySelector('.top h1')?.classList.add('hl');setTimeout(()=>f.remove(),1900)}save()}
 /* Bericht auf A4-Seiten aufteilen: was nicht passt, wandert mit Kopf- und Fußzeile auf eine neue Seite */
 function paginate(){const root=document.getElementById('rvin');if(!root)return;const H=1123;let guard=0;
@@ -773,7 +778,7 @@ app.addEventListener('click',async e=>{const b=e.target.closest('[data-a]');if(!
  switch(a){
  case'go':S.v=v;S.ied='';break;
  case'reset':if(APP)return;S=sample();S.v='home';toast('Beispieldaten wiederhergestellt');break;
- case'ord':S.o=v;S.v='order';break;
+ case'ord':S.o=v;S.v='order';S.osq='';S.rsq='';break;
  case'pk':o.round.kind=+v;keep=true;break;
  case'pno':S.draft.pn=+v;keep=true;break;
  case'site':S.s=v;S.v='site';break;
@@ -817,6 +822,7 @@ app.addEventListener('click',async e=>{const b=e.target.closest('[data-a]');if(!
  case'dt':S.draft.tpl=v;keep=true;break;
  case'savesite':{const d=S.draft;const s={id:uid(),code:(d.code||'').trim(),n:d.n,k:d.k,a:d.a,plz:d.plz,ort:d.ort,hm:d.hm,d:[],prev:null,res:{}};o.sites.push(s);const tp=TPL[d.k].find(x=>x[0]===d.tpl)||TPL[d.k][0];tp[2].forEach(x=>{const[t,n]=x.split('*');addDev(s,t,CAT[t][0],+n||1)});S.s=s.id;S.v='site';S.draft=null;if(!tp[2].length)S.sheet={type:'cat',all:false,q:''};else toast(`Platz mit ${tp[2].length} Geräten angelegt`);break}
  case'selall':o.round.sel=b.checked?o.sites.map(s=>s.id):[];keep=true;break;
+ case'selhit':o.round.sel=[...new Set([...o.round.sel,...sfind(o.sites,S.rsq).map(s=>s.id)])];keep=true;break;
  case'sel':o.round.sel=b.checked?[...new Set([...o.round.sel,v])]:o.round.sel.filter(x=>x!==v);keep=true;break;
  case'hidena':o.round.hideNa=b.checked;keep=true;break;
  case'zoom':S.zoom=!S.zoom;break;
@@ -849,7 +855,7 @@ app.addEventListener('input',e=>{const t=e.target;
  if(t.dataset.dv){const d=dev(site(),S.u);if(t.dataset.dv==='norm'&&CAT[d.t]&&t.value===CAT[d.t][2])delete d.norm;else d[t.dataset.dv]=t.value;save();return}
  if(t.dataset.d&&S.draft){const path=t.dataset.d.split('.');let o=S.draft;while(path.length>1)o=o[path.shift()];o[path[0]]=t.type==='checkbox'?t.checked:t.value;const btn=app.querySelector('.foot .btn.p');
   if(btn&&S.v==='editorder')btn.disabled=!(S.draft.title&&S.draft.cl.n);if(btn&&(S.v==='newsite'||S.v==='sedit'))btn.disabled=!S.draft.n;if(S.v==='bse'){if(btn)btn.disabled=!(S.draft.t&&S.draft.f);const pv=document.getElementById('bsprev');if(pv)pv.textContent=btext(S.draft)}save();return}
- if(t.id==='bsq'||t.id==='catq'||t.id==='bslq'){if(t.id==='bslq')S.bsq=t.value;else S.sheet.q=t.value;const p=t.selectionStart,id=t.id;render(true);const q=document.getElementById(id);q.focus();q.setSelectionRange(p,p)}});
+ if(t.id==='bsq'||t.id==='catq'||t.id==='bslq'||t.id==='osq'||t.id==='rsq'){if(t.id==='bslq')S.bsq=t.value;else if(t.id==='osq')S.osq=t.value;else if(t.id==='rsq')S.rsq=t.value;else S.sheet.q=t.value;const part={bsq:'shres',catq:'shres',bslq:'bslres',osq:'osres',rsq:'rsres'}[t.id];const tmp=document.createElement('div');tmp.innerHTML=S.sheet?sheetHtml():V[S.v]().body;const nw=tmp.querySelector('#'+part),old=document.getElementById(part);if(nw&&old){old.replaceWith(nw);save()}else{const p=t.selectionStart,id=t.id;render(true);const q=document.getElementById(id);q.focus();q.setSelectionRange(p,p)}}});
 app.addEventListener('change',async e=>{const t=e.target;
  if(t.dataset.r){render(true);return}
  if(t.dataset.d==='c'&&S.v==='bse'){S.draft.c=t.value;render(true);return}
